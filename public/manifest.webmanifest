@@ -1,0 +1,10 @@
+{
+  "name": "Anubhav Yadav | Portfolio",
+  "short_name": "AY Portfolio",
+  "description": "Data Science Specialist, Technical Writer & AI Automation Developer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111218",
+  "theme_color": "#111218",
+  "icons": [{ "src": "/media/logo.png", "sizes": "1024x1024", "type": "image/png" }]
+}

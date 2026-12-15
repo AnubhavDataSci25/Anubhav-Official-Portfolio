@@ -1,0 +1,165 @@
+<div class="toc-card p-4 rounded-4 shadow-sm mb-5" id="toc-container">
+<h2 class="fw-bold text-primary mb-3"><i class="fas fa-list-ul me-2"></i> Table of Contents</h2>
+<div class="d-flex flex-column gap-2 small" id="toc-list">
+
+</div>
+</div>
+<div class="post-content text-secondary">
+<p class="lead">
+                    Large language models can produce two thousand words of technical documentation in under thirty seconds. That speed is intoxicating, but unedited drafts carry serious risk. Raw AI output often suffers from generic prose, hollow transitions, invented CLI flags, and confident technical errors that can easily mislead developers.
+                </p>
+<p>
+                    When a developer reads your documentation, they are trying to solve an immediate problem: install a package, call an endpoint, or debug an unexpected error code. If the page feels like a robotic essay filled with repetitive fluff and hallucinated parameters, they close the tab and check GitHub issues instead.
+                </p>
+<p>
+                    I use AI tools in my daily technical writing workflow, but I treat them as fast junior drafters rather than final authors. In this post, I will walk you through a repeatable, step-by-step workflow: how to prepare concrete input, generate focused sections, edit out robotic phrasing, verify every technical claim, and weave in genuine developer context.
+                </p>
+<h2 id="step-1-give-the-ai-the-right-input">Step 1: Give the AI the right input</h2>
+<p>
+                    The quality of an AI draft depends almost entirely on the constraints and raw material you feed it. If you provide a vague prompt, the model falls back on its training averages, producing generic textbook explanations.
+                </p>
+<p>
+                    To get usable drafts, feed the model four specific items before asking for text:
+                </p>
+<ul>
+<li><strong>Target audience:</strong> Are you writing for junior frontend developers, backend engineers, DevOps specialists, or non-technical project managers?</li>
+<li><strong>Specific task goal:</strong> What should the reader be able to run or build by the end of this page?</li>
+<li><strong>Tone constraints:</strong> Explicitly state that you want direct, active sentences with no promotional adjectives.</li>
+<li><strong>Source material:</strong> Paste your actual schema definitions, CLI terminal output, config files, or raw pull request notes.</li>
+</ul>
+<p>Consider the difference between a loose prompt and a constrained prompt:</p>
+<div class="comparison-box comparison-bad">
+<strong>Vague prompt (Produces generic fluff):</strong><br/>
+<em>"Write complete developer documentation for our new Python caching middleware."</em>
+</div>
+<div class="comparison-box comparison-good">
+<strong>Constrained prompt (Produces focused drafts):</strong><br/>
+<em>"Write an installation and quickstart section for Python backend developers using Redis caching middleware with FastAPI. Use Python 3.11+. Keep explanations concise, explain each config flag in one sentence, and use the code snippet provided below."</em>
+</div>
+<p>Here is the prompt template I keep in my notes when drafting API references and integration guides:</p>
+<pre class="code-snippet overflow-x-auto my-4 code-block"><code>### TECHNICAL DOCUMENTATION DRAFTING PROMPT
+
+ROLE:
+You are a senior technical writer drafting software documentation for working developers.
+
+TARGET AUDIENCE:
+Python engineers familiar with FastAPI and asynchronous requests.
+
+GOAL:
+Document the authentication setup for our REST API using bearer tokens.
+
+STYLE RULES:
+- Use direct, second-person imperative voice ("Install the package", "Run the command").
+- Keep sentences between 12 and 22 words where possible.
+- Avoid promotional language, buzzwords, or introductory filler.
+- Do not invent package names, CLI flags, or config options.
+
+SOURCE DATA:
+Endpoint: POST /api/v1/auth/token
+Required headers: Content-Type: application/json
+Payload: {"client_id": string, "client_secret": string}
+Response: 200 OK {"access_token": string, "token_type": "bearer", "expires_in": 3600}
+
+TASK:
+Draft two sections: 'Prerequisites' and 'Obtaining an Access Token' with an example curl command.</code></pre>
+<h2 id="step-2-draft-in-sections-not-all-at-once">Step 2: Draft in sections, not all at once</h2>
+<p>
+                    One common mistake is asking an AI model to write an entire fifteen-page documentation site or a 2,500-word tutorial in a single prompt. When models attempt broad outputs, two things happen: they skim over intricate edge cases, and their context window drifts toward repetitive filler phrases.
+                </p>
+<p>
+                    Instead, break the article down into discrete, manageable blocks:
+                </p>
+<ol>
+<li>Draft the environment setup and prerequisites block.</li>
+<li>Draft the minimal working code example.</li>
+<li>Draft the parameter reference table.</li>
+<li>Draft the error handling and troubleshooting section.</li>
+</ol>
+<p>
+                    By requesting one section at a time, you can inspect the code snippets and prose immediately. If the model introduces an unnecessary explanation or strays from your project requirements, you can correct the trajectory in the next prompt rather than untangling a massive wall of text later.
+                </p>
+<h2 id="step-3-edit-for-a-human-voice">Step 3: Edit for a human voice</h2>
+<p>
+                    Once the draft is generated, your role shifts from prompter to editor. Raw AI drafts have recognizable patterns—subtle tells that signal the text was generated rather than written by someone who built the system.
+                </p>
+<p>Here is a checklist of common tells to remove during your first editing pass:</p>
+<ul>
+<li><strong>Vague openers:</strong> Cut sentences that start with broad throat-clearing, such as <em>"In today's fast-moving software landscape..."</em> or <em>"It is important to remember that..."</em>. Get straight to the action.</li>
+<li><strong>Filler transitions:</strong> Strike out transitional crutches like <em>"Furthermore,"</em> <em>"Moreover,"</em> <em>"Additionally,"</em> and <em>"In conclusion,"</em> when a simple new sentence works better.</li>
+<li><strong>Repetitive sentence rhythm:</strong> AI models tend to produce uniform sentence lengths. Mix punchy short sentences with occasional longer explanatory sentences to create natural rhythm.</li>
+<li><strong>Over-polished adjectives:</strong> Remove words like <em>"seamless,"</em> <em>"robust,"</em> <em>"effortless,"</em> <em>"pivotal,"</em> and <em>"transformative."</em> Replace them with concrete performance metrics or remove them entirely.</li>
+<li><strong>Empty summaries:</strong> Avoid ending every single subheading with a generic recap paragraph restating what was just covered two sentences earlier.</li>
+<li><strong>Unnecessary bullet lists:</strong> Models love turning simple two-clause thoughts into bulleted lists of three items. If a point fits in one clear sentence, keep it in paragraph form.</li>
+</ul>
+<p>Here is a typical example from a raw draft compared to its edited version:</p>
+<div class="comparison-box comparison-bad">
+<strong>Before (Stiff AI output):</strong><br/>
+<em>"Furthermore, it is worth noting that configuring the connection pool size serves as a pivotal step in ensuring seamless database interactions during peak operational periods."</em>
+</div>
+<div class="comparison-box comparison-good">
+<strong>After (Human technical voice):</strong><br/>
+<em>"Set the connection pool to at least 20 connections. This prevents timeout errors when concurrent queries spike."</em>
+</div>
+<h2 id="step-4-fact-check-everything">Step 4: Fact-check everything</h2>
+<p>
+                    Editing style makes documentation enjoyable to read, but technical accuracy is what makes it trustworthy. Large language models generate plausible word associations; they do not execute code in their heads or verify live registry entries.
+                </p>
+<p>
+                    Treat every technical claim in an AI draft as unverified until you confirm it against primary sources. Here is the verification checklist I run through:
+                </p>
+<ul>
+<li><strong>Run the code snippets:</strong> Copy every command, curl call, or code block into a clean terminal or isolated virtual environment. Run it exactly as a reader would.</li>
+<li><strong>Check package versions and dependencies:</strong> Confirm that the libraries mentioned are currently supported and that the syntax matches the documented version.</li>
+<li><strong>Verify function names and parameter flags:</strong> Check the official documentation to ensure the flags and arguments actually exist. Models frequently invent sensible-sounding flags like <code>--enable-auto-retry</code> or <code>timeout_seconds</code> that do not exist in the official API.</li>
+<li><strong>Test all hyperlinks:</strong> Make sure referenced external URLs, RFC references, and repository paths resolve to live pages.</li>
+<li><strong>Confirm numbers and limits:</strong> Check documented default timeouts, maximum payload sizes, and rate limits against the actual source code or cloud provider specs.</li>
+</ul>
+<p>
+                    As an example, during a recent draft of a data processing guide, a model generated a snippet using <code>df.drop_duplicates(keep='first', ignore_index=True)</code> for a library version where <code>ignore_index</code> was not an accepted parameter. The code looked completely natural, yet it threw a <code>TypeError</code> immediately in Python. Catching errors like this before publication is what preserves your technical credibility.
+                </p>
+<h2 id="step-5-add-what-only-you-know">Step 5: Add what only you know</h2>
+<p>
+                    This step transforms an accurate technical manual into indispensable engineering documentation. AI models can synthesize public documentation, but they have never spent three hours debugging a race condition on a staging server. They cannot share the practical lessons learned during production incidents.
+                </p>
+<p>
+                    Inject the real context that only human builders possess:
+                </p>
+<ul>
+<li><strong>Real edge cases:</strong> What breaks if an upstream webhook sends a null payload or an empty string? Mention the exact error message and how to recover.</li>
+<li><strong>Architecture decisions:</strong> Why did your team pick Redis over Memcached for this specific service? Explaining the trade-offs helps readers make informed choices.</li>
+<li><strong>System prerequisites:</strong> Point out subtle system dependencies, such as required system libraries or kernel memory limits that cause silent failures.</li>
+<li><strong>Clear screenshots and annotations:</strong> Include labeled diagrams or console output screenshots that orient the reader in complex cloud dashboards.</li>
+</ul>
+<h2 id="my-final-checklist-before-publishing">My final checklist before publishing</h2>
+<p>
+                    Before publishing any technical article or documentation page drafted with AI assistance, I run through this quick pre-publish checklist:
+                </p>
+<ol>
+<li>Did I test every command and code snippet in a clean runtime?</li>
+<li>Are all version numbers, package names, and API flags verified against current official documentation?</li>
+<li>Did I remove filler openers, empty hype adjectives, and repetitive transitions?</li>
+<li>Does the document explain real trade-offs, edge cases, and architectural context?</li>
+<li>Are the headings semantic, skimmable, and focused on practical user goals?</li>
+<li>Does the page contain a clear next step or relevant service resource for readers who need help?</li>
+</ol>
+<h2 id="conclusion">Conclusion</h2>
+<p>
+                    AI tools are among the most capable drafting assistants a technical writer can use. They eliminate the blank-page dilemma and assemble scaffolding in seconds.
+                </p>
+<p>
+                    However, software documentation is fundamentally about clarity and trust. The model is responsible only for initial drafts. As the author, you are responsible for testing the code, refining the voice, verifying the facts, and delivering docs that developers can depend on.
+                </p>
+</div>
+<div class="mt-5 p-4 p-md-5 bg-white rounded-4 shadow-sm border text-center">
+<div class="mb-3">
+<i class="fas fa-file-alt fa-3x text-primary"></i>
+</div>
+<h2 class="fw-bold mb-2">Need Clear, Accurate Technical Documentation or Blog Posts?</h2>
+<p class="text-secondary small mb-4 mx-auto">
+                    Need clear, accurate technical documentation or blog posts for your product? See my Technical Writing services for developer guides, API references, and engineering case studies.
+                </p>
+<div class="d-flex flex-wrap justify-content-center gap-3">
+<a class="btn btn-primary rounded-pill px-4 shadow" href="/services/">See Technical Writing Services</a>
+<a class="btn btn-outline-dark rounded-pill px-4" href="/contact/">Contact Me</a>
+</div>
+</div>

@@ -1,0 +1,588 @@
+<p class="lead text-secondary mb-4">
+                "Looks good to me" is not an evaluation. Here is how to measure RAG and Q&amp;A bots properly, avoid judge biases, and close the loop between diagnosing failures and testing improvements.
+            </p>
+<div class="toc-card p-4 rounded-4 shadow-sm mb-5" id="toc-container">
+<h2 class="fw-bold text-primary mb-3"><i class="fas fa-list-ul me-2"></i> Table of Contents</h2>
+<div class="d-flex flex-column gap-2 small" id="toc-list">
+
+</div>
+</div>
+<div class="post-content text-secondary">
+
+<h2 id="introduction-why-looks-good-in-the-demo-is-not-an-evaluation">Introduction: Why "It Looks Good in the Demo" Is Not an Evaluation</h2>
+<p>
+                    When building a Retrieval-Augmented Generation (RAG) app or Q&amp;A bot, testing often begins casually: you draft a prompt, index two PDF documents, ask three questions in a web playground, and decide it works.
+                </p>
+<p>
+                    Then real users arrive. Someone asks an edge-case query that retrieves the wrong policy chunk. Someone asks about an unmentioned topic, and the bot invents a fictional procedure. Tweak the prompt to patch that single query, and you risk silently breaking ten queries that worked yesterday. Checking three hand-picked prompts is an impression, not an evaluation.
+                </p>
+<p>
+                    I am still learning this discipline myself, and building tools is how I am learning it. To explore these challenges empirically, I built an open-source evaluation platform: <a href="https://github.com/AnubhavDataSci25/LLM-EvalHub" rel="noopener noreferrer"><strong>LLM-EvalHub</strong></a>. In this guide, I share the practical lessons I learned: how to isolate pipeline layers, what metrics really mean, how to avoid LLM judge biases, and how to verify whether your modifications actually helped.
+                </p>
+
+<h2 id="quick-summary-llm-evals-in-60-seconds">LLM evals in 60 seconds</h2>
+<div class="summary-box">
+<ul class="mb-0">
+<li class="mb-2"><strong>The Core Shift:</strong> Traditional unit tests check binary pass/fail assertions. LLM evals measure distributions of open-ended quality over structured datasets because there is rarely one single correct string.</li>
+<li class="mb-2"><strong>Separate the Layers:</strong> Measure retrieval (did you surface the right passage?) independently from generation (did the model answer faithfully from it?). Conflating them leads to tuning prompts for retrieval failures.</li>
+<li class="mb-2"><strong>Unavailable Is Not Zero:</strong> If a test case lacks a reference answer, report correctness as unavailable rather than 0.0. Averaging missing values as zeroes corrupts model rankings.</li>
+<li class="mb-2"><strong>Calibrate LLM Judges:</strong> Judges suffer from position bias, verbosity inflation, and self-preference. Measure agreement against blind human labels using Cohen's kappa (κ) before trusting their scores.</li>
+<li class="mb-0"><strong>Close the Product Loop:</strong> A leaderboard only shows who scored highest. A complete evaluation loop diagnoses failure root causes, applies configuration fixes, and verifies before/after verdicts.</li>
+</ul>
+</div>
+
+<h2 id="what-are-llm-evals">What Are LLM Evals, and How Are They Different from Classic Testing?</h2>
+<p>
+                    In deterministic software, unit tests check exact equality (<code>assert calculate_tax(100) == 10.0</code>). In classic machine learning, models predict fixed class labels evaluated against loss functions on test splits.
+                </p>
+<p>
+                    Generative LLMs break both paradigms:
+                </p>
+<ul>
+<li><strong>Open-ended outputs:</strong> If the ground truth is <em>"The warranty lasts for two years,"</em> a model might respond with <em>"Your device is protected for 24 months."</em> String equality fails despite perfect semantic accuracy.</li>
+<li><strong>Stochastic generation:</strong> Unless temperature is zero with fixed seeds, wording varies across runs.</li>
+<li><strong>Multi-dimensional quality:</strong> An answer can be polite and well-phrased while being factually wrong, or accurate while blowing past latency budgets.</li>
+</ul>
+<p>
+                    An <strong>LLM eval</strong> is a systematic testing framework consisting of: a curated dataset of inputs and reference answers, a harness executing candidates through identical prompt templates, and scoring evaluators that quantify performance across multiple dimensions.
+                </p>
+
+<h2 id="the-three-layers-of-a-rag-or-qa-system">The Three Layers of a RAG or Q&amp;A System to Measure</h2>
+<p>
+                    When a Q&amp;A bot produces a flawed answer, beginners almost always blame the generative model. They rewrite the prompt, add capital letters saying <em>"BE FACTUAL,"</em> and test again.
+                </p>
+<p>
+                    In reality, a RAG application is a multi-stage pipeline. A failure at the retrieval step corrupts every downstream calculation. To measure a system cleanly, you must evaluate three distinct layers:
+                </p>
+<ol>
+<li><strong>Retrieval Layer:</strong> Did the search mechanism (vector similarity, BM25, or hybrid search) locate the right passages from your knowledge base? If the retriever surfaces irrelevant text, the generator has no factual grounding.</li>
+<li><strong>Generation Layer:</strong> Given the retrieved context, did the LLM extract the correct facts, answer the question directly, and avoid inventing external claims?</li>
+<li><strong>System Layer:</strong> How does the system behave end-to-end? What is the wall-clock latency, token consumption, cost per query, and error rate?</li>
+<p class="small text-secondary bg-light p-3 rounded-4 border my-3">
+<i class="fas fa-arrow-right text-primary me-2"></i><strong>Related Engineering Guide:</strong> For a step-by-step implementation of multi-stage retrieval over technical documentation, see my guide on <a class="fw-semibold text-primary text-decoration-none" href="/blog/local-rag-500-pdf-manuals/">Building a Local RAG System over 500 PDF Manuals</a>, covering chunking trade-offs, FAISS memory math, and hybrid search.
+                </p>
+</ol>
+
+<div class="inline-diagram-wrapper">
+<svg height="220" viewbox="0 0 740 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="diaGrad" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#0d6efd"></stop>
+<stop offset="100%" stop-color="#00d4ff"></stop>
+</lineargradient>
+</defs>
+<rect fill="var(--card-bg)" height="220" rx="12" stroke="rgba(13, 110, 253, 0.2)" stroke-width="1" width="740"></rect>
+
+<line stroke="#3d8bfd" stroke-width="2.5" x1="110" x2="190" y1="80" y2="80"></line>
+<line stroke="#3d8bfd" stroke-width="2.5" x1="290" x2="370" y1="80" y2="80"></line>
+<line stroke="#3d8bfd" stroke-width="2.5" x1="470" x2="550" y1="80" y2="80"></line>
+<polygon fill="#3d8bfd" points="190,80 182,75 182,85"></polygon>
+<polygon fill="#3d8bfd" points="370,80 362,75 362,85"></polygon>
+<polygon fill="#3d8bfd" points="550,80 542,75 542,85"></polygon>
+
+<rect fill="#1e242d" height="50" rx="8" stroke="#3d8bfd" stroke-width="1.5" width="90" x="20" y="55"></rect>
+<text fill="#f8f9fa" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="65" y="85">Question</text>
+<rect fill="#1e242d" height="50" rx="8" stroke="#3d8bfd" stroke-width="1.5" width="100" x="190" y="55"></rect>
+<text fill="#f8f9fa" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="240" y="85">Retriever</text>
+<rect fill="rgba(13, 110, 253, 0.15)" height="26" rx="6" stroke="#3d8bfd" stroke-width="1" width="120" x="180" y="125"></rect>
+<text fill="#00d4ff" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="240" y="142">Hit Rate, Recall</text>
+<rect fill="#1e242d" height="50" rx="8" stroke="#3d8bfd" stroke-width="1.5" width="100" x="370" y="55"></rect>
+<text fill="#f8f9fa" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="420" y="85">Context</text>
+<rect fill="rgba(13, 110, 253, 0.15)" height="26" rx="6" stroke="#3d8bfd" stroke-width="1" width="120" x="360" y="125"></rect>
+<text fill="#00d4ff" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="420" y="142">Context Precision</text>
+<rect fill="#1e242d" height="50" rx="8" stroke="#00f2fe" stroke-width="1.5" width="100" x="550" y="55"></rect>
+<text fill="#f8f9fa" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="600" y="85">Generator</text>
+<rect fill="rgba(0, 242, 254, 0.15)" height="26" rx="6" stroke="#00f2fe" stroke-width="1" width="130" x="535" y="125"></rect>
+<text fill="#00f2fe" font-family="sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="600" y="142">Faithfulness, F1</text>
+<rect fill="rgba(108, 117, 125, 0.1)" height="30" rx="6" stroke="rgba(108, 117, 125, 0.3)" width="700" x="20" y="175"></rect>
+<text fill="#adb5bd" font-family="sans-serif" font-size="11" font-weight="500" text-anchor="middle" x="370" y="195">
+                            SYSTEM LEVEL: Latency (ms), Token Usage, Provider Errors
+                        </text>
+</svg>
+</div>
+
+<h2 id="the-core-metrics-explained-simply">The Core Metrics, Explained Simply with Analogies</h2>
+<p>
+                    Rather than relying on abstract formulas, here are the primary evaluation metrics explained with simple analogies:
+                </p>
+<ul>
+<li><strong>Correctness:</strong> <em>The exam answer key.</em> Does the generated response state the same factual conclusions as the reference answer? Measured via token F1 overlap or a judge model.</li>
+<li><strong>Answer Relevance:</strong> <em>The job interview response.</em> Did the candidate answer the specific question asked, or did they pivot into an unrelated topic?</li>
+<li><strong>Faithfulness (Grounding):</strong> <em>The open-book test rule.</em> Are all claims in the response directly supported by the retrieved passages? If the model includes claims absent from the text, it is ungrounded (a hallucination).</li>
+<li><strong>Context Recall:</strong> <em>The detective's evidence sweep.</em> Did the retriever find all the necessary clues to answer the question completely?</li>
+<li><strong>Context Precision:</strong> <em>The signal-to-noise ratio.</em> Are the relevant snippets ranked at the very top of the retrieved context, or are they buried beneath irrelevant chunks?</li>
+<li><strong>Retrieval Hit Rate:</strong> <em>The library search.</em> Did the expected source document appear anywhere in the top-$k$ returned results? Binary: yes (1.0) or no (0.0).</li>
+<li><strong>Latency:</strong> <em>The stopwatch.</em> Total elapsed time before the user receives the answer.</li>
+</ul>
+<div class="custom-table-wrapper">
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table class="custom-table">
+<thead>
+<tr>
+<th>Metric</th>
+<th>What it Checks</th>
+<th>Required Inputs</th>
+<th>Evaluator Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>correctness</code></td>
+<td>Factual agreement with reference</td>
+<td>Question, Prediction, Expected Answer</td>
+<td>Deterministic (F1) or Judge</td>
+</tr>
+<tr>
+<td><code>answer_relevance</code></td>
+<td>Whether response addresses the question</td>
+<td>Question, Prediction</td>
+<td>Deterministic or Judge</td>
+</tr>
+<tr>
+<td><code>faithfulness</code></td>
+<td>Claims supported by retrieved context</td>
+<td>Retrieved Context, Prediction</td>
+<td>Deterministic or Judge</td>
+</tr>
+<tr>
+<td><code>context_precision</code></td>
+<td>Rank-weighted quality of chunks</td>
+<td>Retrieved Context, Expected Answer</td>
+<td>Deterministic</td>
+</tr>
+<tr>
+<td><code>context_recall</code></td>
+<td>Whether answer was retrievable</td>
+<td>Retrieved Context, Expected Answer</td>
+<td>Deterministic</td>
+</tr>
+<tr>
+<td><code>retrieval_hit_rate</code></td>
+<td>Presence of expected source in top-k</td>
+<td>Retrieved Sources, Expected Sources</td>
+<td>Deterministic</td>
+</tr>
+<tr>
+<td><code>latency</code></td>
+<td>Wall-clock execution time against budget</td>
+<td>Harness timer</td>
+<td>Measured (numeric ms)</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<h2 id="deterministic-metrics-vs-llm-as-a-judge">Deterministic Metrics vs. LLM-as-a-Judge</h2>
+<p>
+                    Every evaluation workflow must choose between deterministic algorithms and model judges:
+                </p>
+<ul>
+<li><strong>Deterministic (Lexical) Metrics:</strong> Fast, 100% reproducible, zero API cost, and executable offline. If you run them ten times, you get the exact same score ten times. However, because they rely on token overlap, they penalize valid paraphrases and synonyms.</li>
+<li><strong>LLM-as-a-Judge:</strong> A frontier model understands semantic equivalence and nuance. It recognizes that <em>"24 months"</em> matches <em>"2 years."</em> However, LLM judges are non-deterministic, cost money, add latency, and introduce well-documented cognitive biases.</li>
+</ul>
+
+<h2 id="the-traps-of-llm-judges-and-how-to-calibrate-them">The Traps of LLM Judges and How to Calibrate Them</h2>
+<p>
+                    Using an LLM to evaluate another LLM introduces three well-documented systematic failure modes:
+                </p>
+<ol>
+<li><strong>Position / Order Bias:</strong> In pairwise comparisons, judges systematically favor whichever candidate response appears first in the prompt (<a href="https://arxiv.org/abs/2306.05685" rel="noopener noreferrer">Zheng et al., 2023</a>; <a href="https://arxiv.org/abs/2305.17926" rel="noopener noreferrer">Wang et al., 2023</a>). Reversing the order often flips the outcome.</li>
+<li><strong>Verbosity Bias:</strong> Judges award higher scores to wordy, elaborate responses, even when a concise two-sentence answer was more direct and accurate.</li>
+<li><strong>Self-Preference:</strong> Models exhibit an empirical preference for outputs generated by models from their own family (<a href="https://arxiv.org/abs/2404.13076" rel="noopener noreferrer">Panickssery et al., 2024</a>).</li>
+</ol>
+<h3 id="calibrating-with-cohens-kappa">Calibrating with Cohen's Kappa</h3>
+<p>
+                    To determine whether an LLM judge is reliable on your specific domain, you must <strong>calibrate</strong> it against human labels using <strong>Cohen's kappa (κ)</strong> (<a href="https://doi.org/10.1177/001316446002000104" rel="noopener noreferrer">Cohen, 1960</a>).
+                </p>
+<p>
+                    Simple percentage agreement is misleading because two raters will agree on many cases purely by chance. Cohen's kappa subtracts that chance agreement:
+                </p>
+<p>
+                    $$\kappa = \frac{P_o - P_e}{1 - P_e}$$
+                </p>
+<p>
+                    Where $P_o$ is observed agreement, and $P_e$ is expected chance agreement. By convention (<a href="https://doi.org/10.2307/2529310" rel="noopener noreferrer">Landis and Koch, 1977</a>), κ below 0.40 indicates poor agreement, 0.41–0.60 is moderate, 0.61–0.80 is substantial, and above 0.81 is near-perfect. Note that these bands are conventional heuristic boundaries, not universal ground truth. Furthermore, when calibrated against a single human, κ measures agreement with that individual annotator, not absolute ground truth.
+                </p>
+<p>
+<strong>The Small-Sample Guard:</strong> When evaluating fewer than 10 labeled cases, calculating κ is statistically unreliable. A sound harness must report <code>insufficient_labels</code> rather than fabricating agreement.
+                </p>
+
+<h2 id="building-a-good-test-set">Building a Good Test Set: Real Cases, Gold Passages, and Unanswerables</h2>
+<p>
+                    An evaluation is only as trustworthy as the test set behind it. A robust benchmark requires four elements:
+                </p>
+<ol>
+<li><strong>Realistic User Queries:</strong> Include conversational queries with typos, domain slang, and multi-part questions rather than sanitized synthetic phrases.</li>
+<li><strong>Gold Reference Answers:</strong> Verified factual answers approved by domain experts.</li>
+<li><strong>Reference Gold Passages:</strong> The exact source documents or paragraph IDs that contain the answer. This isolates retrieval evaluation from generation.</li>
+<li><strong>Deliberately Unanswerable Questions:</strong> Include 15% to 20% queries that your documentation cannot answer. A reliable production bot must decline politely (<em>"I do not have that information in my documentation"</em>). If your dataset lacks unanswerable queries, you can never penalize guessing or reward refusal.</li>
+</ol>
+
+<h2 id="why-did-it-fail-retrieval-vs-generation">Why Did It Fail? Failure Taxonomy and Counterfactual Attribution</h2>
+<p>
+                    Scoring 0.20 on correctness does not explain how to fix the application. In LLM-EvalHub, we formalized a <strong>ten-category failure taxonomy</strong> executed in a fixed chronological order:
+                </p>
+<ul>
+<li><code>provider_error</code> / <code>timeout</code> / <code>empty_response</code>: Infrastructure and API failures.</li>
+<li><code>poor_retrieval</code>: Supporting context was never retrieved from the knowledge base.</li>
+<li><code>hallucination</code>: Generated content was absent from context and contradicted the reference.</li>
+<li><code>unsupported_claim</code>: Answer is partially grounded, but introduces unsupported assertions.</li>
+<li><code>incorrect_answer</code> / <code>missing_information</code> / <code>low_relevance</code>: Well-formed response that is wrong, incomplete, or off-topic.</li>
+<li><code>high_latency</code>: Correct response that exceeded the latency budget.</li>
+</ul>
+<p>
+<strong>Why ordering matters:</strong> If retrieval failed, your model had no factual basis to answer. Blaming the model for a hallucination sends engineers to edit prompt templates when the real fix is tuning chunking or retrieval parameters.
+                </p>
+<h3 id="counterfactual-failure-attribution">Counterfactual Failure Attribution</h3>
+<p>
+                    Observational scores describe what failed, but do not prove causality. Counterfactual attribution intervenes by re-running the failed work unit under controlled conditions:
+                </p>
+<ul>
+<li><strong>ORIGINAL:</strong> The recorded failure from the standard run.</li>
+<li><strong>ORACLE_CONTEXT:</strong> Retrieved passages are replaced with gold reference text. Does the model succeed when retrieval is perfect?</li>
+<li><strong>NO_CONTEXT:</strong> Context is completely removed. Does the model answer from pre-trained memory alone?</li>
+</ul>
+<div class="custom-table-wrapper">
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table class="custom-table">
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Condition Evidence</th>
+<th>Root Cause &amp; Remediation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RETRIEVAL_CAUSED</code></td>
+<td>ORIGINAL fails ∧ ORACLE passes</td>
+<td><strong>Retrieval bottleneck:</strong> Model succeeds with gold context. Fix retrieval: tune top-$k$, chunk overlap, or use hybrid search.</td>
+</tr>
+<tr>
+<td><code>GENERATION_CAUSED</code></td>
+<td>ORIGINAL fails ∧ ORACLE fails ∧ NO_CONTEXT fails</td>
+<td><strong>Generation bottleneck:</strong> Model failed even with gold context. Refine prompt instructions, add few-shot examples, or upgrade model.</td>
+</tr>
+<tr>
+<td><code>PARAMETRIC_KNOWLEDGE</code></td>
+<td>ORIGINAL fails ∧ ORACLE fails ∧ NO_CONTEXT passes</td>
+<td><strong>Context-ignoring behavior:</strong> Model answered correctly without context, but was distracted by it. Enforce strict quote-based grounding constraints.</td>
+</tr>
+<tr>
+<td><code>NOT_CONTEXT_DEPENDENT</code></td>
+<td>ORIGINAL passes ∧ NO_CONTEXT passes</td>
+<td><strong>Not testing RAG:</strong> Model answered from memory alone. Reported transparently so it is not mistaken for a retrieval success.</td>
+</tr>
+<tr>
+<td><code>NOT_ATTRIBUTABLE</code></td>
+<td>Missing reference context or trial error</td>
+<td>Cannot establish causality without gold reference passages. Safely reported rather than inferred.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+
+<h2 id="did-my-change-really-help">Did My Change Really Help? Noise and Statistics for Beginners</h2>
+<p>
+                    If your average score moves from 0.74 to 0.77 across 20 cases after a prompt change, did your bot actually improve?
+                </p>
+<p>
+                    Because LLM generation is non-deterministic, a +0.03 nudge on 20 samples can easily happen by pure chance. To prevent chasing noise, use four basic statistical practices:
+                </p>
+<ul>
+<li><strong>Paired Comparisons:</strong> Always compare models or prompts on the <em>exact same test cases</em>. Subtracting paired results removes query difficulty variance.</li>
+<li><strong>Bootstrap Confidence Intervals:</strong> Take 1,000 random resamples of paired differences to compute a 95% confidence interval. If the interval crosses zero (e.g., <code>[-0.02, +0.08]</code>), the difference is not statistically significant.</li>
+<li><strong>Permutation Tests:</strong> Randomly flip delta signs across thousands of permutations to calculate the probability of seeing that score by chance. If $p &gt; 0.05$, count the result as "unchanged."</li>
+<li><strong>Flag Underpowered Samples:</strong> Testing on fewer than 8 to 10 cases lacks statistical power to distinguish real effects from noise. Explicitly flag small samples rather than presenting them as conclusive.</li>
+</ul>
+
+<h2 id="the-improvement-loop">The Improvement Loop: From Measurement to Better Systems</h2>
+<p>
+                    Most evaluation platforms stop at a static leaderboard. A production workflow requires closing the loop:
+                </p>
+
+<div class="inline-diagram-wrapper">
+<svg height="180" viewbox="0 0 740 180" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="loopGrad" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#3d8bfd"></stop>
+<stop offset="100%" stop-color="#00f2fe"></stop>
+</lineargradient>
+</defs>
+<rect fill="var(--card-bg)" height="180" rx="12" stroke="rgba(13, 110, 253, 0.2)" stroke-width="1" width="740"></rect>
+<line stroke="#2a3240" stroke-width="3" x1="60" x2="680" y1="90" y2="90"></line>
+<line stroke="url(#loopGrad)" stroke-dasharray="10 5" stroke-width="3" x1="60" x2="680" y1="90" y2="90"></line>
+<circle cx="70" cy="90" fill="#181d26" r="28" stroke="#3d8bfd" stroke-width="2"></circle>
+<text fill="#00d4ff" font-family="sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="70" y="85">1</text>
+<text fill="#f8f9fa" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="70" y="100">Evaluate</text>
+<circle cx="190" cy="90" fill="#181d26" r="28" stroke="#3d8bfd" stroke-width="2"></circle>
+<text fill="#00d4ff" font-family="sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="190" y="85">2</text>
+<text fill="#f8f9fa" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="190" y="100">Compare</text>
+<circle cx="310" cy="90" fill="#181d26" r="28" stroke="#3d8bfd" stroke-width="2"></circle>
+<text fill="#00d4ff" font-family="sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="85">3</text>
+<text fill="#f8f9fa" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="310" y="100">Diagnose</text>
+<circle cx="430" cy="90" fill="#181d26" r="28" stroke="#3d8bfd" stroke-width="2"></circle>
+<text fill="#00d4ff" font-family="sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="430" y="85">4</text>
+<text fill="#f8f9fa" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="430" y="100">Recommend</text>
+<circle cx="550" cy="90" fill="#181d26" r="28" stroke="#3d8bfd" stroke-width="2"></circle>
+<text fill="#00d4ff" font-family="sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="550" y="85">5</text>
+<text fill="#f8f9fa" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="550" y="100">Improve</text>
+<circle cx="670" cy="90" fill="#181d26" r="28" stroke="#00f2fe" stroke-width="2"></circle>
+<text fill="#00f2fe" font-family="sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="670" y="85">6</text>
+<text fill="#00f2fe" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="670" y="100">Re-evaluate</text>
+<text fill="#3d8bfd" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="370" y="35">
+                            THE CLOSED EVALUATION LOOP
+                        </text>
+</svg>
+</div>
+<ol>
+<li><strong>Evaluate:</strong> Run frozen experiment configurations over structured datasets across candidate models.</li>
+<li><strong>Compare:</strong> Compute paired deltas, sample sizes, and bootstrap confidence intervals against your baseline.</li>
+<li><strong>Diagnose:</strong> Trace failures through the taxonomy to identify root causes with linked evidence.</li>
+<li><strong>Recommend:</strong> Rank models using multi-objective weighting that preserves metric magnitudes.</li>
+<li><strong>Improve:</strong> Generate a follow-up experiment containing an isolated configuration tweak.</li>
+<li><strong>Re-evaluate:</strong> Re-run test cases (or failed cases only) to verify the fix solved the issue without regressions.</li>
+</ol>
+
+<h2 id="what-i-learned-building-llm-evalhub">What I Learned Building LLM-EvalHub</h2>
+<p>
+                    Building <a href="https://github.com/AnubhavDataSci25/LLM-EvalHub" rel="noopener noreferrer"><strong>LLM-EvalHub</strong></a> taught me that the hardest part of evaluation is ensuring your instruments do not mislead you. Here are three lessons from the repository:
+                </p>
+<h3 id="lesson-1-unavailable-is-not-zero">Lesson 1: Unavailable Is Not Zero</h3>
+<p>
+                    In an early prototype, when a dataset row lacked a reference answer, the harness assigned correctness a score of <code>0.0</code>. When evaluating open-ended datasets, every model's aggregate score collapsed. Conflating "unknown" with "wrong" distorts model comparisons. If prerequisite data is missing, a metric must return <code>available: false</code> with a reason string and be omitted from aggregate means.
+                </p>
+<h3 id="lesson-2-one-tokenizer-for-metrics-and-retrieval">Lesson 2: One Shared Tokenizer for Metrics and Retrieval</h3>
+<p>
+                    Originally, deterministic metrics stemmed words (mapping "refunds" to "refund"), while the lexical retriever did not. The retriever failed to match documents, but <code>context_recall</code> credited them as matched. The metric and retriever were actively disagreeing about word identity.
+                </p>
+<p>
+                    Unifying both behind a single shared tokenizer (<code>app/core/text.py</code>) produced significant improvements on the <code>rag_qa</code> benchmark pack:
+                </p>
+<ul>
+<li><code>context_recall</code> moved from <strong>0.53 to 0.91</strong>.</li>
+<li><code>poor_retrieval</code> failure cases dropped from <strong>12 down to 2</strong>.</li>
+</ul>
+<h3 id="lesson-3-magnitude-preserving-normalization">Lesson 3: Magnitude-Preserving Normalization</h3>
+<p>
+                    My first recommender applied min-max normalization across candidate models. When comparing two models, min-max collapses every metric to <code>0.0</code> and <code>1.0</code>. A tiny difference (0.90 vs. 0.88) was penalized identically to a huge gap (0.90 vs. 0.30). The solution was using measured quality values directly and scoring unbounded latency as <code>fastest / this</code>.
+                </p>
+<h3 id="architecture-and-honest-limitations">Architecture and Honest Limitations</h3>
+<p>
+                    LLM-EvalHub features a FastAPI backend, React + Vite frontend, LangGraph execution graph per work unit, 77 offline unit tests, six benchmark packs, and an offline test provider. Stated limitations: single-tenant without authentication, lexical metrics that under-credit paraphrasing, text-layer PDF parsing only, and single-annotator calibration that measures agreement with that person rather than absolute truth.
+                </p>
+
+<h2 id="hands-on-runnable-python-eval-code">Hands-on Runnable Python Code Examples</h2>
+<p>
+                    Below are three self-contained Python examples demonstrating these concepts without external API keys.
+                </p>
+<h3 id="example-1-deterministic-harness">Example 1: Deterministic Eval Harness ("Unavailable, Never Zero")</h3>
+<p>
+                    This harness scores token F1 and retrieval hit rate at $k=2$. Case 6 lacks a reference answer; it is marked unavailable and omitted from the aggregate mean.
+                </p>
+<pre class="code-snippet overflow-x-auto my-3 code-block"><code><span class="code-comment"># Example 1: Token F1 &amp; Hit Rate with "Unavailable, Never Zero"</span>
+<span class="code-keyword">def</span> tokenize(text):
+    <span class="code-keyword">return</span> [w.strip(<span class="code-string">".,!?:;\"</span>'()[]{}<span class="code-string">") for w in text.lower().split() if w.strip("</span>.,!?:;\<span class="code-string">"'()[]{}"</span>)]
+
+<span class="code-keyword">def</span> token_f1(pred, ref):
+    p_tok, r_tok = tokenize(pred), tokenize(ref)
+    <span class="code-keyword">if</span> not p_tok or not r_tok:
+        <span class="code-keyword">return</span> <span class="code-number">0.0</span>
+    common = set(p_tok) &amp; set(r_tok)
+    <span class="code-keyword">if</span> not common:
+        <span class="code-keyword">return</span> <span class="code-number">0.0</span>
+    prec = sum(min(p_tok.count(t), r_tok.count(t)) <span class="code-keyword">for</span> t <span class="code-keyword">in</span> common) / len(p_tok)
+    rec = sum(min(p_tok.count(t), r_tok.count(t)) <span class="code-keyword">for</span> t <span class="code-keyword">in</span> common) / len(r_tok)
+    <span class="code-keyword">return</span> <span class="code-number">2</span> * (prec * rec) / (prec + rec)
+
+<span class="code-keyword">def</span> score_case(pred, ref, ret_srcs, exp_srcs, k=<span class="code-number">2</span>):
+    corr = {<span class="code-string">"available"</span>: <span class="code-keyword">True</span>, <span class="code-string">"score"</span>: round(token_f1(pred, ref), <span class="code-number">4</span>)} <span class="code-keyword">if</span> ref <span class="code-keyword">else</span> {<span class="code-string">"available"</span>: <span class="code-keyword">False</span>, <span class="code-string">"score"</span>: <span class="code-keyword">None</span>}
+    hit = <span class="code-number">1.0</span> <span class="code-keyword">if</span> any(s <span class="code-keyword">in</span> ret_srcs[:k] <span class="code-keyword">for</span> s <span class="code-keyword">in</span> exp_srcs) <span class="code-keyword">else</span> <span class="code-number">0.0</span>
+    <span class="code-keyword">return</span> {<span class="code-string">"correctness"</span>: corr, <span class="code-string">"hit_rate"</span>: hit}
+
+dataset = [
+    (<span class="code-string">"Refunds take 3 to 5 business days."</span>, <span class="code-string">"Refunds process within 3-5 business days."</span>, [<span class="code-string">"doc_bill"</span>], [<span class="code-string">"doc_bill"</span>]),
+    (<span class="code-string">"Reset password from settings page."</span>, <span class="code-string">"Go to settings to reset your password."</span>, [<span class="code-string">"doc_auth"</span>], [<span class="code-string">"doc_auth"</span>]),
+    (<span class="code-string">"We support USD, EUR, and GBP."</span>, <span class="code-string">"Supported currencies: USD, EUR, GBP."</span>, [<span class="code-string">"doc_cur"</span>], [<span class="code-string">"doc_cur"</span>]),
+    (<span class="code-string">"Enterprise SLA guarantees 99.9% uptime."</span>, <span class="code-string">"99.9% uptime SLA for enterprise."</span>, [<span class="code-string">"doc_faq"</span>], [<span class="code-string">"doc_sla"</span>]),
+    (<span class="code-string">"Contact support at support@example.com"</span>, <span class="code-string">"Email support@example.com for help."</span>, [<span class="code-string">"doc_help"</span>], [<span class="code-string">"doc_help"</span>]),
+    (<span class="code-string">"What are your business hours?"</span>, <span class="code-keyword">None</span>, [<span class="code-string">"doc_hours"</span>], [<span class="code-string">"doc_hours"</span>]),  <span class="code-comment"># Open-ended!</span>
+]
+
+res = [score_case(p, r, ret, exp) <span class="code-keyword">for</span> p, r, ret, exp <span class="code-keyword">in</span> dataset]
+valid_c = [r[<span class="code-string">"correctness"</span>][<span class="code-string">"score"</span>] <span class="code-keyword">for</span> r <span class="code-keyword">in</span> res <span class="code-keyword">if</span> r[<span class="code-string">"correctness"</span>][<span class="code-string">"available"</span>]]
+honest_mean = sum(valid_c) / len(valid_c)
+flawed_mean = sum(r[<span class="code-string">"correctness"</span>][<span class="code-string">"score"</span>] or <span class="code-number">0.0</span> <span class="code-keyword">for</span> r <span class="code-keyword">in</span> res) / len(res)
+
+<span class="code-keyword">print</span>(f<span class="code-string">"Total: {len(res)}, Valid: {len(valid_c)}, Unavailable: {len(res) - len(valid_c)}"</span>)
+<span class="code-keyword">print</span>(f<span class="code-string">"Honest Mean Correctness: {honest_mean:.4f}"</span>)
+<span class="code-keyword">print</span>(f<span class="code-string">"Flawed (Zero-Filled) Mean: {flawed_mean:.4f}"</span>)
+<span class="code-keyword">print</span>(f<span class="code-string">"Hit Rate @ k=2: {sum(r['hit_rate'] for r in res) / len(res):.4f}"</span>)</code></pre>
+<div class="output-snippet">Total: 6, Valid: 5, Unavailable: 1
+Honest Mean Correctness: 0.5114
+Flawed (Zero-Filled) Mean: 0.4262
+Hit Rate @ k=2: 0.8333</div>
+<h3 id="example-2-cohens-kappa-calibration">Example 2: Cohen's Kappa Judge Calibration with Safeguard</h3>
+<p>
+                    This function calculates Cohen's kappa between human labels and judge ratings, returning <code>insufficient_labels</code> when $N &lt; 10$.
+                </p>
+<pre class="code-snippet overflow-x-auto my-3 code-block"><code><span class="code-comment"># Example 2: Cohen's Kappa with Small-Sample Safeguard</span>
+<span class="code-keyword">def</span> cohen_kappa(rater_a, rater_b, min_labels=<span class="code-number">10</span>):
+    n = len(rater_a)
+    <span class="code-keyword">if</span> n &lt; min_labels:
+        <span class="code-keyword">return</span> {<span class="code-string">"status"</span>: <span class="code-string">"insufficient_labels"</span>, <span class="code-string">"kappa"</span>: <span class="code-keyword">None</span>, <span class="code-string">"n"</span>: n}
+    
+    cats = sorted(list(set(rater_a) | set(rater_b)))
+    po = sum(<span class="code-number">1</span> <span class="code-keyword">for</span> a, b <span class="code-keyword">in</span> zip(rater_a, rater_b) <span class="code-keyword">if</span> a == b) / n
+    pe = sum((rater_a.count(c) / n) * (rater_b.count(c) / n) <span class="code-keyword">for</span> c <span class="code-keyword">in</span> cats)
+    kappa = (po - pe) / (<span class="code-number">1.0</span> - pe) <span class="code-keyword">if</span> pe &lt; <span class="code-number">1.0</span> <span class="code-keyword">else</span> <span class="code-number">1.0</span>
+    <span class="code-keyword">return</span> {<span class="code-string">"status"</span>: <span class="code-string">"ok"</span>, <span class="code-string">"po"</span>: round(po, <span class="code-number">4</span>), <span class="code-string">"pe"</span>: round(pe, <span class="code-number">4</span>), <span class="code-string">"kappa"</span>: round(kappa, <span class="code-number">4</span>), <span class="code-string">"n"</span>: n}
+
+<span class="code-comment"># Small sample (N=6) triggers safeguard</span>
+small_human = [<span class="code-string">"PASS"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"FAIL"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"FAIL"</span>, <span class="code-string">"PASS"</span>]
+small_judge = [<span class="code-string">"PASS"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"FAIL"</span>, <span class="code-string">"PASS"</span>]
+<span class="code-keyword">print</span>(<span class="code-string">"Small Sample (&lt;10):"</span>, cohen_kappa(small_judge, small_human))
+
+<span class="code-comment"># Calibrated sample (N=15)</span>
+human = [<span class="code-string">"PASS"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"FAIL"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"FAIL"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"FAIL"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"FAIL"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"FAIL"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"FAIL"</span>]
+judge = [<span class="code-string">"PASS"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"FAIL"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"FAIL"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"FAIL"</span>, <span class="code-string">"FAIL"</span>, <span class="code-string">"FAIL"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"PASS"</span>, <span class="code-string">"FAIL"</span>]
+res = cohen_kappa(judge, human)
+<span class="code-keyword">print</span>(f<span class="code-string">"Calibrated Sample (N={res['n']}): Observed Po={res['po']}, Chance Pe={res['pe']}, Kappa={res['kappa']}"</span>)</code></pre>
+<div class="output-snippet">Small Sample (&lt;10): {'status': 'insufficient_labels', 'kappa': None, 'n': 6}
+Calibrated Sample (N=15): Observed Po=0.8667, Chance Pe=0.52, Kappa=0.7222</div>
+<h3 id="example-3-paired-bootstrap-ci">Example 3: Paired Bootstrap Confidence Interval on Metric Deltas</h3>
+<p>
+                    This snippet compares Model A and Model B across 12 paired cases using 1,000 bootstrap resamples to check if an improvement is statistically significant.
+                </p>
+<pre class="code-snippet overflow-x-auto my-3 code-block"><code><span class="code-comment"># Example 3: Paired Bootstrap Confidence Interval (NumPy)</span>
+<span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np
+np.random.seed(<span class="code-number">42</span>)
+
+scores_a = np.array([<span class="code-number">0.72</span>, <span class="code-number">0.85</span>, <span class="code-number">0.60</span>, <span class="code-number">0.91</span>, <span class="code-number">0.45</span>, <span class="code-number">0.78</span>, <span class="code-number">0.88</span>, <span class="code-number">0.65</span>, <span class="code-number">0.52</span>, <span class="code-number">0.94</span>, <span class="code-number">0.70</span>, <span class="code-number">0.82</span>])
+scores_b = np.array([<span class="code-number">0.78</span>, <span class="code-number">0.88</span>, <span class="code-number">0.62</span>, <span class="code-number">0.95</span>, <span class="code-number">0.58</span>, <span class="code-number">0.85</span>, <span class="code-number">0.90</span>, <span class="code-number">0.71</span>, <span class="code-number">0.50</span>, <span class="code-number">0.96</span>, <span class="code-number">0.77</span>, <span class="code-number">0.89</span>])
+
+deltas = scores_b - scores_a
+boot_means = [np.mean(np.random.choice(deltas, size=len(deltas), replace=<span class="code-keyword">True</span>)) <span class="code-keyword">for</span> _ <span class="code-keyword">in</span> range(<span class="code-number">1000</span>)]
+
+ci_lower = np.percentile(boot_means, <span class="code-number">2.5</span>)
+ci_upper = np.percentile(boot_means, <span class="code-number">97.5</span>)
+is_sig = (ci_lower &gt; <span class="code-number">0</span>) or (ci_upper &lt; <span class="code-number">0</span>)
+
+<span class="code-keyword">print</span>(f<span class="code-string">"Observed Mean Delta: {np.mean(deltas):+.4f}"</span>)
+<span class="code-keyword">print</span>(f<span class="code-string">"95% Bootstrap CI: [{ci_lower:+.4f}, {ci_upper:+.4f}]"</span>)
+<span class="code-keyword">print</span>(f<span class="code-string">"Verdict: {'Statistically Significant Improvement' if is_sig else 'Inconclusive / Unchanged'}"</span>)</code></pre>
+<div class="output-snippet">Observed Mean Delta: +0.0475
+95% Bootstrap CI: [+0.0275, +0.0675]
+Verdict: Statistically Significant Improvement</div>
+<p class="small text-muted border-top pt-3 mt-4">
+<strong>Environment &amp; Verification:</strong> Executed in Python 3.11.9 with NumPy 1.23.5. All printed outputs reflect real execution runs.
+                </p>
+
+<h2 id="a-starter-checklist-to-evaluate-your-rag-bot">A Starter Checklist to Evaluate Your Own RAG or Q&amp;A Bot</h2>
+<p>
+                    Before pushing prompt changes or updating your retrieval settings, run through this 10-point checklist:
+                </p>
+<ol>
+<li><strong>Curate a frozen benchmark dataset:</strong> Prepare at least 30 representative test cases before modifying prompts.</li>
+<li><strong>Measure retrieval and generation separately:</strong> Track context recall and hit rate independently from answer correctness.</li>
+<li><strong>Include unanswerable queries:</strong> Ensure at least 15% of queries cannot be answered by your knowledge base to test refusal behavior.</li>
+<li><strong>Treat missing reference scores as unavailable:</strong> Never average missing reference answers as 0.0.</li>
+<li><strong>Unify tokenization logic:</strong> Verify that tokenizer stemming and word boundaries match across retriever and metrics.</li>
+<li><strong>Calibrate LLM judges against human labels:</strong> Verify Cohen's kappa (κ &gt; 0.60) before accepting judge scores.</li>
+<li><strong>Test for judge order and verbosity bias:</strong> Swap candidate positions to ensure judges do not merely prefer the first or longest response.</li>
+<li><strong>Use paired comparisons:</strong> Evaluate candidates on identical test cases rather than independent batches.</li>
+<li><strong>Compute confidence intervals:</strong> Verify that the 95% bootstrap interval on metric deltas does not cross zero before declaring victory.</li>
+<li><strong>Link failures to evidence:</strong> Ensure every failure record stores the question, retrieved context, and raw model response.</li>
+</ol>
+
+<h2 id="try-it-yourself-quick-start">Try It Yourself: Quick Start with LLM-EvalHub</h2>
+<p>
+                    You can spin up LLM-EvalHub locally in a few minutes without a GPU or paid API keys using the offline deterministic test provider:
+                </p>
+<pre class="code-snippet overflow-x-auto my-3 code-block"><code># 1. Start the FastAPI backend
+cd backend
+python -m venv .venv &amp;&amp; source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp ../.env.example .env
+uvicorn app.main:app --reload --port 8000
+
+# 2. In a second terminal, start the React frontend
+cd frontend
+npm install
+npm run dev</code></pre>
+<p>
+                    Open <code>http://localhost:5173</code> in your browser. Under <strong>Benchmark packs</strong>, install <strong>RAG QA</strong> (creates a 32-case dataset and indexes its handbook), select two models, and run an evaluation.
+                </p>
+<p>
+<em>Note: The deterministic test provider exercises the pipeline offline; it is not a benchmark of model reasoning capability.</em>
+</p>
+<p>
+                    The project is open-source under the MIT license. Feel free to open issues or contribute benchmark packs on GitHub: <a href="https://github.com/AnubhavDataSci25/LLM-EvalHub" rel="noopener noreferrer"><strong>github.com/AnubhavDataSci25/LLM-EvalHub</strong></a>.
+                </p>
+
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="faq-what-are-llm-evals">What are LLM evals?</h3>
+<p>
+                    LLM evals are structured benchmarks that score how well a language model or RAG application handles a curated set of prompts. Rather than judging an application by checking a few queries manually, evals measure statistical distributions of factual correctness, relevance, grounding, and latency across hundreds of test cases.
+                </p>
+<h3 id="faq-difference-rag-evals">What is the difference between RAG evaluation and normal LLM evaluation?</h3>
+<p>
+                    Standard LLM evals test a model's raw pre-trained knowledge and instruction-following capabilities. RAG evals test a multi-component system: the retriever (which chunks and surfaces context), the generator (which synthesizes an answer strictly from that context), and the operational latency of the combined pipeline.
+                </p>
+<h3 id="faq-trust-llm-judge">Can I trust LLM-as-a-judge?</h3>
+<p>
+                    Only after calibrating it. LLM judges understand semantic nuance, but they exhibit proven biases toward verbosity, answer ordering, and outputs generated by their own model family. You should always measure your judge's agreement against human-annotated samples using Cohen's kappa before using it as a decision-maker.
+                </p>
+<h3 id="faq-how-many-test-cases">How many test cases do I need?</h3>
+<p>
+                    You can start debugging with 20 to 30 well-constructed cases. To detect whether a prompt modification or model switch made a statistically significant improvement, aim for at least 30 to 50 paired cases. Testing on fewer than 8 to 10 cases yields high statistical noise and underpowered comparisons.
+                </p>
+<h3 id="faq-which-metric-to-start">Which metric should I start with?</h3>
+<p>
+                    For RAG applications, start by measuring <strong>retrieval hit rate</strong> (or context recall) and <strong>faithfulness</strong>. If your retriever does not locate the right document, your generator cannot succeed. If your generator creates claims unsupported by the retrieved text, you have a hallucination problem.
+                </p>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>
+                    Moving from interactive playgrounds to reliable production systems requires trading casual impressions for empirical measurements. Keep these three core principles in mind:
+                </p>
+<ul>
+<li><strong>Isolate your components:</strong> Never debug a generator before verifying that your retriever delivered the required context.</li>
+<li><strong>Report missing data honestly:</strong> Never score unannotated test cases as zero; report unknown values as unavailable to keep aggregate leaderboards honest.</li>
+<li><strong>Verify improvements with statistics:</strong> Use paired comparisons and confidence intervals so you stop optimizing for random model stochasticity.</li>
+</ul>
+
+<div class="mt-5 p-4 p-md-5 bg-white rounded-4 shadow-sm border text-center">
+<div class="mb-3">
+<i class="fas fa-chart-pie fa-3x text-primary"></i>
+</div>
+<h3 class="fw-bold mb-2">Need Your RAG App or Chatbot Evaluated with Real Evidence?</h3>
+<p class="text-secondary small mb-4 mx-auto">
+                        From designing leak-free benchmark datasets and calibrating evaluation judges to diagnosing retrieval bottlenecks and building reliable AI workflows, explore my Data Science and AI Automation services.
+                    </p>
+<div class="d-flex flex-wrap justify-content-center gap-3">
+<a class="btn btn-primary rounded-pill px-4 shadow" href="/services/">Explore AI &amp; Data Services</a>
+<a class="btn btn-outline-dark rounded-pill px-4" href="/contact/">Discuss Your Project</a>
+</div>
+</div>
+
+<h2 class="mt-5" id="references">References</h2>
+<ul class="small text-secondary">
+<li class="mb-2">
+                        Cohen, J. (1960). "A Coefficient of Agreement for Nominal Scales." <em>Educational and Psychological Measurement</em>, 20(1), 37–46. <a href="https://doi.org/10.1177/001316446002000104" rel="noopener noreferrer">doi:10.1177/001316446002000104</a>.
+                    </li>
+<li class="mb-2">
+                        Landis, J. R., &amp; Koch, G. G. (1977). "The Measurement of Observer Agreement for Categorical Data." <em>Biometrics</em>, 33(1), 159–174. <a href="https://doi.org/10.2307/2529310" rel="noopener noreferrer">doi:10.2307/2529310</a>.
+                    </li>
+<li class="mb-2">
+                        Zheng, L., Chiang, W.-L., Sheng, Y., et al. (2023). "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena." <em>NeurIPS 2023</em>. <a href="https://arxiv.org/abs/2306.05685" rel="noopener noreferrer">arXiv:2306.05685</a>.
+                    </li>
+<li class="mb-2">
+                        Wang, P., Li, L., Chen, L., et al. (2023). "Large Language Models are not Fair Evaluators." <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/2305.17926" rel="noopener noreferrer">arXiv:2305.17926</a>.
+                    </li>
+<li class="mb-2">
+                        Panickssery, A., Bowman, S. R., &amp; Shi, F. (2024). "LLM Evaluators Recognize and Favor Their Own Generations." <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/2404.13076" rel="noopener noreferrer">arXiv:2404.13076</a>.
+                    </li>
+<li class="mb-2">
+                        Es, S., James, J., Espinosa-Anke, L., &amp; Schockaert, S. (2023). "RAGAS: Automated Evaluation of Retrieval Augmented Generation." <em>arXiv preprint</em>. <a href="https://arxiv.org/abs/2309.15217" rel="noopener noreferrer">arXiv:2309.15217</a>.
+                    </li>
+</ul>
+</div>

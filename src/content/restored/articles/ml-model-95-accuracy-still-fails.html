@@ -1,0 +1,328 @@
+<div class="toc-card p-4 rounded-4 shadow-sm mb-5" id="toc-container">
+<h2 class="fw-bold text-primary mb-3"><i class="fas fa-list-ul me-2"></i> Table of Contents</h2>
+<div class="d-flex flex-column gap-2 small" id="toc-list">
+
+</div>
+</div>
+<div class="post-content text-secondary">
+
+<p class="lead">
+                    You train your model in a Jupyter notebook, hit run on the final cell, and stare at the validation score: <code>Accuracy: 0.9480</code>. You celebrate. You deploy the service to a test endpoint. And within thirty minutes, your team reports that the model is failing on real user requests.
+                </p>
+<p>
+                    This is one of the most frustrating experiences in machine learning. It makes newcomers feel like the math lied to them. But the math did not lie: accuracy simply answered the specific question you asked it, while the real world was grading something completely different.
+                </p>
+<p>
+                    In this guide, I will break down the five most common reasons a machine learning model can score 95% accuracy in your notebook and still collapse in production, with runnable Python code and practical fixes you can apply today.
+                </p>
+
+<h2 id="the-5-reasons-in-30-seconds">The 5 reasons in 30 seconds</h2>
+<div class="summary-box">
+<ul class="mb-0">
+<li class="mb-2"><strong>1. Imbalanced data:</strong> When 95% of your samples belong to one class, a dummy model that always guesses that class gets 95% accuracy while catching zero positive events.</li>
+<li class="mb-2"><strong>2. Data leakage:</strong> Your training features accidentally peeked at information created after the event or borrowed knowledge from the test set during preprocessing.</li>
+<li class="mb-2"><strong>3. Overfitting:</strong> The model memorized subtle noise and quirks in your training set rather than learning generalizable underlying patterns.</li>
+<li class="mb-2"><strong>4. Mismatched test data:</strong> Your validation split does not reflect production reality due to random splits on time-series data or live distribution shifts.</li>
+<li class="mb-0"><strong>5. Measuring the wrong metric:</strong> Your evaluation metric did not reflect the real business cost of false positives versus false negatives, and you never compared against a simple baseline.</li>
+</ul>
+</div>
+
+<h2 id="reason-1-imbalanced-data-the-accuracy-paradox">Reason 1: Imbalanced data (the accuracy paradox)</h2>
+<p>
+                    Imagine you are building a fraud detection system for an online shop. Out of every 10,000 transactions, roughly 9,500 are legitimate purchases and only 500 are fraudulent.
+                </p>
+<p>
+                    If an algorithm simply approves every single transaction without looking at a single feature, how accurate is it? It gets 9,500 out of 10,000 correct: exactly <strong>95% accuracy</strong>. But as a fraud detector, it is completely useless. It caught zero thieves.
+                </p>
+<p>
+                    This trap is called the <strong>accuracy paradox</strong>. Accuracy is defined as total correct predictions divided by total predictions. When one class dominates, accuracy measures how well your model predicts the boring majority, completely ignoring the critical minority class you actually care about.
+                </p>
+<p>
+                    Let us demonstrate this directly with synthetic data using Python and scikit-learn. We will create an imbalanced binary dataset where 95% of samples are class 0 and 5% are class 1:
+                </p>
+<pre class="code-snippet overflow-x-auto my-3 code-block"><code><span class="code-keyword">from</span> sklearn.datasets <span class="code-keyword">import</span> make_classification
+<span class="code-keyword">from</span> sklearn.model_selection <span class="code-keyword">import</span> train_test_split
+<span class="code-keyword">from</span> sklearn.dummy <span class="code-keyword">import</span> DummyClassifier
+<span class="code-keyword">from</span> sklearn.linear_model <span class="code-keyword">import</span> LogisticRegression
+<span class="code-keyword">from</span> sklearn.metrics <span class="code-keyword">import</span> accuracy_score, classification_report, confusion_matrix
+
+<span class="code-comment"># 1. Create a dataset with 95% majority and 5% minority</span>
+X, y = make_classification(
+    n_samples=<span class="code-number">5000</span>, n_features=<span class="code-number">10</span>, n_informative=<span class="code-number">6</span>,
+    weights=[<span class="code-number">0.95</span>, <span class="code-number">0.05</span>], random_state=<span class="code-number">42</span>
+)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=<span class="code-number">0.2</span>, random_state=<span class="code-number">42</span>, stratify=y
+)
+
+<span class="code-comment"># 2. Evaluate a dummy baseline that always predicts the majority class</span>
+dummy = DummyClassifier(strategy='most_frequent')
+dummy.fit(X_train, y_train)
+y_pred_dummy = dummy.predict(X_test)
+
+<span class="code-keyword">print</span>(<span class="code-string">"Dummy Accuracy:"</span>, accuracy_score(y_test, y_pred_dummy))
+<span class="code-keyword">print</span>(<span class="code-string">"Dummy Confusion Matrix:\n"</span>, confusion_matrix(y_test, y_pred_dummy))</code></pre>
+<div class="output-snippet">
+Dummy Accuracy: 0.945
+Dummy Confusion Matrix:
+ [[945   0]
+ [ 55   0]]
+                </div>
+<p>
+                    Notice the output: the dummy model achieved <strong>94.5% accuracy</strong> without learning a single feature. In the confusion matrix, out of 55 actual positive cases (row 2), it predicted exactly 0.
+                </p>
+<p>
+                    Now look at what happens when we train a standard <code>LogisticRegression</code> model on this exact same data:
+                </p>
+<pre class="code-snippet overflow-x-auto my-3 code-block"><code># 3. Train a standard Logistic Regression
+model = LogisticRegression(random_state=42)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+print("Model Accuracy:", accuracy_score(y_test, y_pred))
+print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+print("\nClassification Report:\n", classification_report(y_test, y_pred, digits=4))</code></pre>
+<div class="output-snippet">
+Model Accuracy: 0.948
+Confusion Matrix:
+ [[945   0]
+ [ 52   3]]
+
+Classification Report:
+               precision    recall  f1-score   support
+
+           0     0.9478    1.0000    0.9732       945
+           1     1.0000    0.0545    0.1034        55
+
+    accuracy                         0.9480      1000
+   macro avg     0.9739    0.5273    0.5383      1000
+weighted avg     0.9507    0.9480    0.9254      1000
+                </div>
+<p>
+                    The model boasts <strong>94.8% accuracy</strong>. But look at the recall for class 1: just <strong>0.0545 (5.45%)</strong>. Out of 55 real positive events, it missed 52. If you reported only accuracy to your manager, you would claim a 95% success rate on a model that missed 95% of what it was built to catch.
+                </p>
+<h3 id="how-to-fix-imbalanced-data">How to fix it:</h3>
+<ul>
+<li><strong>Switch to Precision and Recall:</strong> <em>Precision</em> tells you: when the model flags a positive, how often is it right? <em>Recall</em> tells you: out of all real positives, how many did it catch? The <em>F1-score</em> balances both.</li>
+<li><strong>Use class weights:</strong> Penalize mistakes on the rare class heavily by passing <code>class_weight='balanced'</code>. Here is what happens when we enable it on our model:</li>
+</ul>
+<pre class="code-snippet overflow-x-auto my-3 code-block"><code># 4. Train with balanced class weights
+model_balanced = LogisticRegression(class_weight='balanced', random_state=42)
+model_balanced.fit(X_train, y_train)
+y_pred_b = model_balanced.predict(X_test)
+
+print("Balanced Accuracy:", accuracy_score(y_test, y_pred_b))
+print("Balanced Confusion Matrix:\n", confusion_matrix(y_test, y_pred_b))
+print("Class 1 Recall:", classification_report(y_test, y_pred_b, digits=4).splitlines()[3])</code></pre>
+<div class="output-snippet">
+Balanced Accuracy: 0.773
+Balanced Confusion Matrix:
+ [[737 208]
+ [ 19  36]]
+Class 1 Recall:            1     0.1475    0.6545    0.2408        55
+                </div>
+<p>
+                    Notice the trade-off: overall accuracy dropped from 94.8% to <strong>77.3%</strong>, but recall on the rare class jumped from 5.4% to <strong>65.45%</strong> (catching 36 out of 55 cases instead of just 3). That is a much more useful model in production.
+                </p>
+<ul>
+<li><strong>Evaluate PR-AUC (Average Precision):</strong> Instead of ROC-AUC, use Precision-Recall AUC on heavily imbalanced datasets. It focuses on how well the model ranks the rare positive class.</li>
+<li><strong>Tune decision thresholds:</strong> By default, classifiers predict positive if probability exceeds 0.5. Lowering that threshold to 0.25 or 0.3 can catch far more minority cases when missing one is expensive.</li>
+</ul>
+
+<h2 id="reason-2-data-leakage">Reason 2: Data leakage</h2>
+<p>
+                    Data leakage happens when information from outside the training dataset sneaks into the model during training. It is the machine learning equivalent of studying with a stolen copy of tomorrow's exam paper: you get 100% on the test, but you do not actually understand the subject.
+                </p>
+<p>
+                    Leakage typically appears in two forms:
+                </p>
+<ul>
+<li><strong>Target leakage:</strong> A feature in your dataset directly or indirectly gives away the target outcome. For example, predicting patient disease diagnosis while including a feature like <code>prescription_issued_date</code>. In historical data, that field only exists for patients who tested positive. In production, when a new patient walks in, that date does not exist yet.</li>
+<li><strong>Preprocessing leakage:</strong> Calculating dataset statistics (like mean, variance, imputation medians, or TF-IDF vocabularies) across the entire dataset before calling <code>train_test_split</code>.</li>
+</ul>
+<p>
+                    Here is a concrete example of preprocessing leakage versus the correct approach using scikit-learn's <code>Pipeline</code>:
+                </p>
+<pre class="code-snippet overflow-x-auto my-3 code-block"><code><span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np
+<span class="code-keyword">from</span> sklearn.preprocessing <span class="code-keyword">import</span> StandardScaler
+<span class="code-keyword">from</span> sklearn.pipeline <span class="code-keyword">import</span> Pipeline
+<span class="code-keyword">from</span> sklearn.linear_model <span class="code-keyword">import</span> LogisticRegression
+<span class="code-keyword">from</span> sklearn.model_selection <span class="code-keyword">import</span> train_test_split
+
+np.random.seed(<span class="code-number">42</span>)
+X = np.random.randn(<span class="code-number">200</span>, <span class="code-number">5</span>) * <span class="code-number">10</span> + <span class="code-number">50</span>
+y = np.random.choice([<span class="code-number">0</span>, <span class="code-number">1</span>], size=<span class="code-number">200</span>)
+
+<span class="code-comment"># WRONG: Fitting scaler on entire dataset before splitting (Leakage!)</span>
+scaler_bad = StandardScaler()
+X_scaled_bad = scaler_bad.fit_transform(X)
+X_tr_b, X_te_b, y_tr_b, y_te_b = train_test_split(X_scaled_bad, y, test_size=<span class="code-number">0.2</span>, random_state=<span class="code-number">42</span>)
+
+<span class="code-comment"># RIGHT: Fitting scaler strictly on training split via a Pipeline</span>
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=<span class="code-number">0.2</span>, random_state=<span class="code-number">42</span>)
+pipe = Pipeline([
+    ('scaler', StandardScaler()),
+    ('model', LogisticRegression())
+])
+pipe.fit(X_tr, y_tr)
+
+<span class="code-keyword">print</span>(<span class="code-string">"Scaler mean across full data (leaked):"</span>, np.round(scaler_bad.mean_[:<span class="code-number">2</span>], <span class="code-number">2</span>))
+<span class="code-keyword">print</span>(<span class="code-string">"Pipeline scaler mean on train split only:"</span>, np.round(pipe.named_steps['scaler'].mean_[:<span class="code-number">2</span>], <span class="code-number">2</span>))</code></pre>
+<div class="output-snippet">
+Scaler mean across full data (leaked): [49.86 49.77]
+Pipeline scaler mean on train split only: [50.38 49.43]
+                </div>
+<p>
+                    When you fit a scaler or imputer on the full dataset, test data statistics (the 49.86 mean) subtly leak into the training process. When the model encounters fresh production data with a different distribution, performance deteriorates.
+                </p>
+<h3 id="how-to-spot-and-fix-leakage">How to spot and fix data leakage:</h3>
+<ul>
+<li><strong>Investigate suspiciously perfect scores:</strong> If an initial baseline scores 99.8% on complex tabular data, do not celebrate. Check feature importances immediately. You will usually find one feature doing 90% of the work.</li>
+<li><strong>Check the timeline of each feature:</strong> For every column in your table, ask: <em>"At the exact moment we need to make this prediction in production, will this number exist?"</em> If the answer is no, delete the feature.</li>
+<li><strong>Always use scikit-learn Pipelines:</strong> Wrap your scalers, one-hot encoders, and estimators in a <code>Pipeline</code> so all transformations are strictly fitted on training folds only.</li>
+</ul>
+
+<h2 id="reason-3-overfitting">Reason 3: Overfitting</h2>
+<p>
+                    Overfitting happens when a model is too flexible and memorizes the random noise, typos, and outliers in your training set rather than learning true general relationships.
+                </p>
+<p>
+                    Think of a student preparing for a driver's license test who memorizes the exact answer letters (A, C, B, D) on practice quizzes instead of learning traffic laws. In the classroom, they score 100%. On the actual road, they run through a stop sign.
+                </p>
+<p>
+                    Here is a quick demonstration of an unconstrained decision tree compared to a regularized tree:
+                </p>
+<pre class="code-snippet overflow-x-auto my-3 code-block"><code><span class="code-keyword">from</span> sklearn.datasets <span class="code-keyword">import</span> make_classification
+<span class="code-keyword">from</span> sklearn.model_selection <span class="code-keyword">import</span> train_test_split
+<span class="code-keyword">from</span> sklearn.tree <span class="code-keyword">import</span> DecisionTreeClassifier
+
+X, y = make_classification(n_samples=<span class="code-number">500</span>, n_features=<span class="code-number">20</span>, n_informative=<span class="code-number">5</span>, random_state=<span class="code-number">42</span>)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=<span class="code-number">0.2</span>, random_state=<span class="code-number">42</span>)
+
+<span class="code-comment"># Unconstrained tree (memorizes training points)</span>
+tree_deep = DecisionTreeClassifier(random_state=<span class="code-number">42</span>)
+tree_deep.fit(X_train, y_train)
+<span class="code-keyword">print</span>(<span class="code-string">"Unconstrained Tree - Train Accuracy:"</span>, round(tree_deep.score(X_train, y_train), <span class="code-number">4</span>))
+<span class="code-keyword">print</span>(<span class="code-string">"Unconstrained Tree - Test Accuracy:"</span>, round(tree_deep.score(X_test, y_test), <span class="code-number">4</span>))
+
+<span class="code-comment"># Regularized tree with max depth</span>
+tree_reg = DecisionTreeClassifier(max_depth=<span class="code-number">3</span>, random_state=<span class="code-number">42</span>)
+tree_reg.fit(X_train, y_train)
+<span class="code-keyword">print</span>(<span class="code-string">"Regularized Tree - Train Accuracy:"</span>, round(tree_reg.score(X_train, y_train), <span class="code-number">4</span>))
+<span class="code-keyword">print</span>(<span class="code-string">"Regularized Tree - Test Accuracy:"</span>, round(tree_reg.score(X_test, y_test), <span class="code-number">4</span>))</code></pre>
+<div class="output-snippet">
+Unconstrained Tree - Train Accuracy: 1.0
+Unconstrained Tree - Test Accuracy: 0.84
+Regularized Tree - Train Accuracy: 0.865
+Regularized Tree - Test Accuracy: 0.81
+                </div>
+<p>
+                    The unconstrained tree achieves a perfect <strong>1.0 (100%)</strong> on training data, but drops to <strong>84%</strong> on unseen test samples. In complex models like deep neural networks or gradient boosted trees, this gap can widen into catastrophic failures on live production data.
+                </p>
+<h3 id="how-to-prevent-overfitting">How to prevent overfitting:</h3>
+<ul>
+<li><strong>Always compare train vs validation curves:</strong> If training score is 98% and validation is 84%, your model is overfitting.</li>
+<li><strong>Apply regularization:</strong> Add L1/L2 penalties to linear models, restrict tree depths (<code>max_depth</code>, <code>min_samples_leaf</code>), or add dropout to neural networks.</li>
+<li><strong>Use K-Fold Cross-Validation:</strong> Evaluate performance across 5 or 10 distinct subsets of your data to ensure the score is stable.</li>
+<li><strong>Implement early stopping:</strong> Halt training as soon as validation loss stops improving.</li>
+</ul>
+
+<h2 id="reason-4-your-test-set-does-not-look-like-real-life">Reason 4: Your test set does not look like real life</h2>
+<p>
+                    When you call <code>train_test_split(X, y, random_state=42)</code>, it randomly shuffles rows into two buckets. In textbook examples, this works cleanly. In the real world, random splitting often hides severe distribution mismatches.
+                </p>
+<p>Three common split mistakes destroy production models:</p>
+<ol>
+<li><strong>Random splits on time-series data:</strong> If your data involves user behavior, stock prices, or sales over time, a random split leaks future information into past predictions. The model learns today's patterns using tomorrow's data. When deployed, it cannot peek into the future, and performance plummets. Always split time-ordered data chronologically (train on January–October, test on November–December).</li>
+<li><strong>Group leakage:</strong> If you are predicting hospital patient readmission and the same patient visited the clinic five times, a random split places three visits in training and two in testing. The model memorizes that specific patient's biometric quirks rather than learning general disease indicators. Use <code>GroupKFold</code> to ensure all rows from one user or patient stay together.</li>
+<li><strong>Concept drift and distribution shift:</strong> Real-world conditions change. A model trained on pre-pandemic consumer shopping habits failed when purchasing behavior shifted overnight. Seasonal shifts, inflation, UI redesigns, and new competitor products constantly change incoming feature distributions.</li>
+</ol>
+<h3 id="how-to-fix-distribution-issues">How to fix it:</h3>
+<ul>
+<li><strong>Use time-based validation:</strong> If records have a timestamp, train on past data and evaluate on the most recent month.</li>
+<li><strong>Group by entity:</strong> Split by <code>customer_id</code>, <code>device_id</code>, or <code>store_id</code> so unseen entities are tested.</li>
+<li><strong>Monitor live feature distributions:</strong> Track incoming feature means and missing-value rates in production using drift monitoring tools or periodic statistical checks.</li>
+</ul>
+
+<h2 id="reason-5-measuring-the-wrong-thing-and-having-no-baseline">Reason 5: Measuring the wrong thing and having no baseline</h2>
+<p>
+                    Data science is not just an algorithmic benchmark; it is an economic decision engine. Every false prediction carries a tangible business cost.
+                </p>
+<p>Consider two real-world scenarios:</p>
+<ul>
+<li><strong>Scenario A (Sepsis detection in an ICU):</strong> A false positive means a doctor runs an extra blood test. A false negative means a patient dies of an undetected infection. In this setting, you want maximum Recall—even if precision drops.</li>
+<li><strong>Scenario B (Email spam filter):</strong> A false positive moves an important job offer into the junk folder. A false negative lets an annoying promotional email sit in the inbox. Here, high Precision is critical: you cannot afford to hide legitimate mail.</li>
+</ul>
+<p>
+                    Raw accuracy treats both types of mistakes as identical. If you optimize for accuracy, the model treats a fatal missed diagnosis with the exact same weight as a minor false alarm.
+                </p>
+<p>
+                    Furthermore, many teams deploy models without comparing them against a <strong>simple heuristic baseline</strong>. If a complex neural network achieves 91% accuracy, but a three-line rule (such as <em>"if user account age &lt; 2 days, flag as suspicious"</em>) achieves 89% accuracy with zero infrastructure overhead, the simpler rule is often the superior engineering choice.
+                </p>
+
+<h2 id="a-simple-pre-deployment-checklist">A simple pre-deployment checklist</h2>
+<p>
+                    Before moving any machine learning model from a notebook into staging or production, run through this 10-step verification list:
+                </p>
+<ol>
+<li><strong>Did you calculate the majority-class baseline?</strong> Confirm your model beats a <code>DummyClassifier</code> on precision, recall, and PR-AUC, not just accuracy.</li>
+<li><strong>Are all preprocessing steps inside a Pipeline?</strong> Ensure scalers, encoders, and imputers are fitted strictly on training data.</li>
+<li><strong>Did you audit for target leakage?</strong> Verify that every feature will actually be available at the exact moment of real-time inference.</li>
+<li><strong>Did you inspect the confusion matrix?</strong> Check the raw counts of false positives and false negatives to understand what mistakes the model makes.</li>
+<li><strong>Did you evaluate train vs validation score gap?</strong> Confirm the model is not severely overfitting its training data.</li>
+<li><strong>Did you split chronologically or by entity if needed?</strong> Use time-based splits for sequential data and <code>GroupKFold</code> for grouped records.</li>
+<li><strong>Did you tune the classification threshold?</strong> Adjust the probability cutoff to align with the business cost of false alarms versus missed cases.</li>
+<li><strong>Did you test edge cases and missing inputs?</strong> Confirm your pipeline gracefully handles null values, unexpected category strings, and extreme outliers.</li>
+<li><strong>Did you check performance across subgroups?</strong> Verify that accuracy does not collapse on specific user segments, geographies, or device types.</li>
+<li><strong>Do you have a live monitoring plan?</strong> Set up alerts to detect input drift, latency spikes, and prediction distribution changes after launch.</li>
+</ol>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>
+                    High accuracy in a notebook is a starting point, not a guarantee. Real-world machine learning succeeds when data scientists treat evaluation as an adversarial stress-test rather than a quest for a high percentage score.
+                </p>
+<p>
+                    Keep these three takeaways in mind:
+                </p>
+<ul>
+<li><strong>Accuracy without class context is meaningless:</strong> On imbalanced data, evaluate Precision, Recall, and PR-AUC.</li>
+<li><strong>Guard against leakage relentlessly:</strong> Never fit transformers on full datasets, and build every workflow with scikit-learn Pipelines.</li>
+<li><strong>Match metrics to business consequences:</strong> Optimize for the specific mistakes your users cannot afford to make.</li>
+</ul>
+
+<p class="small text-muted border-top pt-3 mt-4">
+<strong>Environment &amp; Verification:</strong> All code examples above were executed in Python 3.11 with <code>scikit-learn 1.2.2</code>, <code>numpy 1.23.5</code>, and <code>pandas 2.2.3</code> using synthetic data generated via <code>random_state=42</code>.
+                </p>
+
+<h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
+<h3 id="faq-what-is-good-accuracy">What is a good accuracy score in machine learning?</h3>
+<p>
+                    A good score depends entirely on the problem and the class distribution. In balanced two-class tasks, 85% might be strong. But in rare event detection (such as catching 0.1% fraudulent logins), a model that simply predicts "no fraud" achieves 99.9% accuracy while doing zero useful work. Compare your score against a simple baseline before judging.
+                </p>
+<h3 id="faq-why-is-accuracy-misleading">Why is accuracy misleading?</h3>
+<p>
+                    Accuracy treats all errors equally and divides total correct predictions by total instances. When one class vastly outnumbers another, a model can completely ignore the minority class, produce a sky-high accuracy, and completely fail at the real goal.
+                </p>
+<h3 id="faq-which-metric-for-imbalanced-data">Which metric should I use for imbalanced data?</h3>
+<p>
+                    Use Precision, Recall, and the F1-score (or PR-AUC / Average Precision). If missing a positive case is costly (such as undetected cancer), optimize for high Recall. If false alarms cause operational headaches (such as locking good customer accounts), prioritize high Precision.
+                </p>
+<h3 id="faq-how-do-i-detect-data-leakage">How do I detect data leakage?</h3>
+<p>
+                    Watch for suspiciously perfect validation scores (like 99.9%), audit your feature list to ensure no column contains future information created after the event, and always encapsulate preprocessing steps inside a scikit-learn <code>Pipeline</code> so test data never influences training statistics.
+                </p>
+</div>
+<div class="mt-5 p-4 p-md-5 bg-white rounded-4 shadow-sm border text-center">
+<div class="mb-3">
+<i class="fas fa-chart-line fa-3x text-primary"></i>
+</div>
+<h2 class="fw-bold mb-2">Need an ML Model That Works on Real Data, Not Just in a Notebook?</h2>
+<p class="text-secondary small mb-4 mx-auto">
+                    From automated data cleaning pipelines and leak-free feature engineering to production-grade predictive models and interactive dashboards, explore my Data Science and ML services.
+                </p>
+<div class="d-flex flex-wrap justify-content-center gap-3">
+<a class="btn btn-primary rounded-pill px-4 shadow" href="/services/">Explore Data Science Services</a>
+<a class="btn btn-outline-dark rounded-pill px-4" href="/contact/">Discuss Your Project</a>
+</div>
+</div>

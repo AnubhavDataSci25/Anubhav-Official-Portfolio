@@ -1,0 +1,123 @@
+{
+  "/about/": {
+    "title": "About Me | Anubhav Yadav - Data Science & AI",
+    "description": "Learn about Anubhav Yadav, Data Science & AI Automation specialist with an MCA from Chandigarh University and 1st rank BCA from SRM. View journey and background.",
+    "shareDescription": "Discover Anubhav Yadav's background, education at Chandigarh University & SRM (Batch Rank 1), hackathon wins, and professional journey.",
+    "twitterDescription": "Discover Anubhav Yadav's background, education at Chandigarh University & SRM (Batch Rank 1), hackathon wins, and professional journey."
+  },
+  "/achievements/": {
+    "title": "Achievements | Anubhav Yadav",
+    "description": "Discover Anubhav Yadav's academic achievements, Batch Rank 1 honours at SRM, hackathon awards (HackHound 3.0, Hack-Code, Google Cloud AI For Impact), and leadership roles.",
+    "shareTitle": "Achievements & Awards | Anubhav Yadav",
+    "shareDescription": "Explore Anubhav Yadav's achievements: Overall Batch Rank 1 (BCA Data Science), HackHound 3.0 Best Use of GenAI, Hack-Code runner-up, and leadership milestones.",
+    "twitterTitle": "Achievements & Awards | Anubhav Yadav",
+    "twitterDescription": "Explore Anubhav Yadav's achievements: Overall Batch Rank 1 (BCA Data Science), HackHound 3.0 Best Use of GenAI, Hack-Code runner-up, and leadership milestones."
+  },
+  "/blog/data-cleaning-mistakes-ml/": {
+    "title": "5 Data Cleaning Mistakes That Ruin Your ML Model | Anubhav Yadav",
+    "description": "Discover the 5 critical data cleaning mistakes that secretly ruin ML model accuracy and learn how to prevent data leakage and skewed predictions.",
+    "shareTitle": "5 Data Cleaning Mistakes That Ruin Your ML Model",
+    "shareDescription": "Garbage in, garbage out. Explore the subtle preprocessing and imputation traps that sabotage predictive models in production.",
+    "twitterTitle": "5 Data Cleaning Mistakes That Ruin Your ML Model",
+    "twitterDescription": "Garbage in, garbage out. Explore the subtle preprocessing and imputation traps that sabotage predictive models in production.",
+    "modified": "2026-09-28"
+  },
+  "/blog/gemini-4-argon-explained/": {
+    "title": "Gemini 4 Argon Explained: Features, Pricing, Access | Anubhav Yadav",
+    "description": "What is Google's Gemini 4 Argon? A simple guide to its 1M-token output, benchmarks, pricing, who can use it, and what it means for developers.",
+    "shareTitle": "Gemini 4 Argon Explained: Google's New Frontier AI Model in Simple Words",
+    "twitterTitle": "Gemini 4 Argon Explained: Google's New Frontier AI Model in Simple Words",
+    "modified": "2026-10-15"
+  },
+  "/blog/llm-evals-rag-qa-bots-guide/": {
+    "title": "LLM Evals Explained: Measuring RAG and Q&A Bots | Anubhav Yadav",
+    "description": "A beginner-friendly guide to LLM evals: metrics for RAG and Q&A bots, LLM-as-judge pitfalls, failure analysis, and lessons from building LLM-EvalHub.",
+    "modified": "2026-10-30"
+  },
+  "/blog/local-rag-500-pdf-manuals/": {
+    "title": "Local RAG over 500 PDF Manuals: Chunking, Embeddings, Cost | Anubhav Yadav",
+    "description": "A practical guide to building a local RAG system over hundreds of PDF manuals: chunking, embeddings, hybrid search, memory, cost math, and evaluation.",
+    "modified": "2026-11-14"
+  },
+  "/blog/ml-model-95-accuracy-still-fails/": {
+    "title": "Why Your ML Model Has 95% Accuracy and Still Fails | Anubhav Yadav",
+    "description": "High accuracy can hide a useless model. Learn the 5 common reasons ML models fail in real life, with Python examples and fixes you can apply today.",
+    "shareTitle": "Why Your ML Model Has 95% Accuracy and Still Fails in Real Life",
+    "twitterTitle": "Why Your ML Model Has 95% Accuracy and Still Fails in Real Life",
+    "modified": "2026-10-22"
+  },
+  "/blog/open-vs-closed-llms-how-to-choose/": {
+    "title": "Open vs Closed LLMs: How to Choose for Your Project | Anubhav Yadav",
+    "description": "Open-weight or closed API? A practical guide to choosing an LLM by cost, privacy, quality, customization, and risk, with a calculator and decision helper.",
+    "shareDescription": "Open-weight or closed API? A practical guide to choosing an LLM by cost, privacy, quality, customization, licensing, and risk, with a calculator and decision helper.",
+    "twitterDescription": "Open-weight or closed API? A practical guide to choosing an LLM by cost, privacy, quality, customization, licensing, and risk, with a calculator and decision helper.",
+    "modified": "2026-11-21"
+  },
+  "/blog/technical-blog-posts-that-rank/": {
+    "title": "How to Write Technical Blog Posts That Rank on Google | Anubhav Yadav",
+    "description": "Master developer-focused SEO and technical writing. Learn how to craft skimmable, code-rich articles that rank on Google and engage engineers.",
+    "shareTitle": "How to Write Technical Blog Posts That Rank on Google",
+    "shareDescription": "Combine developer-friendly code snippets with SEO best practices to create authoritative content that drives organic traffic.",
+    "twitterTitle": "How to Write Technical Blog Posts That Rank on Google",
+    "twitterDescription": "Combine developer-friendly code snippets with SEO best practices to create authoritative content that drives organic traffic.",
+    "modified": "2026-09-15"
+  },
+  "/blog/using-ai-to-draft-technical-docs/": {
+    "title": "Using AI to Draft Technical Docs Without Sounding Like AI | Anubhav Yadav",
+    "description": "A practical workflow for drafting technical documentation with AI, then editing and fact-checking it so it reads like a human expert wrote it.",
+    "shareTitle": "Using AI to Draft Technical Docs Without Sounding Like AI",
+    "twitterTitle": "Using AI to Draft Technical Docs Without Sounding Like AI",
+    "modified": "2026-10-13"
+  },
+  "/blog/whatsapp-automation-small-business/": {
+    "title": "How Small Businesses Can Automate WhatsApp Replies for Free | Anubhav Yadav",
+    "description": "Learn how small businesses can automate WhatsApp replies and customer lead capture for free using Python, webhooks, and AI automation.",
+    "shareTitle": "How Small Businesses Can Automate WhatsApp Replies for Free",
+    "shareDescription": "Step-by-step guide to automating WhatsApp business replies, capturing leads, and connecting AI without paying for expensive enterprise software.",
+    "twitterTitle": "How Small Businesses Can Automate WhatsApp Replies for Free",
+    "twitterDescription": "Step-by-step guide to automating WhatsApp business replies, capturing leads, and connecting AI without paying for expensive enterprise software.",
+    "modified": "2026-10-02"
+  },
+  "/blog/": {
+    "title": "Blog & Insights | Anubhav Yadav",
+    "description": "Explore technical articles and insights by Anubhav Yadav on AI automation workflows, Data Science & ML best practices, and high-ranking technical writing.",
+    "shareDescription": "Thoughts on AI automation, data science methodologies, and effective developer-focused technical writing.",
+    "twitterDescription": "Thoughts on AI automation, data science methodologies, and effective developer-focused technical writing."
+  },
+  "/contact/": {
+    "title": "Contact Me | Anubhav Yadav",
+    "description": "Get in touch with Anubhav Yadav for freelance Data Science, Machine Learning, Technical Writing, and AI Automation projects. Fast 24-hour response.",
+    "shareTitle": "Contact Anubhav Yadav | Freelance Data Science & AI Automation",
+    "shareDescription": "Have a project in mind? Reach out for freelance Data Science, Technical Writing, and AI Automation consultations.",
+    "twitterTitle": "Contact Anubhav Yadav | Freelance Data Science & AI Automation",
+    "twitterDescription": "Have a project in mind? Reach out for freelance Data Science, Technical Writing, and AI Automation consultations."
+  },
+  "/": {
+    "title": "Anubhav Yadav | Data Science, Technical Writing & AI Automation",
+    "description": "Freelance Data Science, Technical Writing, and AI Automation specialist. Transforming data into insights and building intelligent automated solutions.",
+    "shareTitle": "Anubhav Yadav | Data Science, Technical Writing & AI Automation Freelancer",
+    "twitterTitle": "Anubhav Yadav | Data Science, Technical Writing & AI Automation Freelancer"
+  },
+  "/projects/": {
+    "title": "Projects | Anubhav Yadav",
+    "description": "Explore Anubhav Yadav's portfolio of Data Science, GenAI & RAG, Machine Learning, and AI Automation projects including CLAT Oracle AI, Legal & HR Assistant, and Victor AI.",
+    "shareTitle": "Projects | Anubhav Yadav - Data Science, GenAI & AI Automation",
+    "shareDescription": "Explore production-grade RAG systems, machine learning pipelines, and automation tools built by Anubhav Yadav with full case studies and metrics.",
+    "twitterTitle": "Projects | Anubhav Yadav - Data Science, GenAI & AI Automation",
+    "twitterDescription": "Explore production-grade RAG systems, machine learning pipelines, and automation tools built by Anubhav Yadav with full case studies and metrics."
+  },
+  "/qualifications/": {
+    "title": "Qualifications | Anubhav Yadav",
+    "description": "Explore Anubhav Yadav's academic qualifications, MCA and BCA in Data Science, industry internship experience, certifications from IBM, Google, DeepLearning.AI, and technical expertise.",
+    "shareTitle": "Qualifications & Certifications | Anubhav Yadav",
+    "shareDescription": "Explore Anubhav Yadav's education in Data Science (MCA at Chandigarh University, Rank 1 BCA at SRM), internship experience, and professional certifications.",
+    "twitterTitle": "Qualifications & Certifications | Anubhav Yadav",
+    "twitterDescription": "Explore Anubhav Yadav's education in Data Science (MCA at Chandigarh University, Rank 1 BCA at SRM), internship experience, and professional certifications."
+  },
+  "/services/": {
+    "title": "Freelance Services & Pricing | Anubhav Yadav",
+    "description": "Professional freelance services in Technical Writing, Data Science & Machine Learning, and AI Automation by Anubhav Yadav. Transparent INR pricing.",
+    "shareDescription": "Technical Writing, Data Science & ML, and AI Automation solutions. Transparent starting rates in INR with free consultation.",
+    "twitterDescription": "Technical Writing, Data Science & ML, and AI Automation solutions. Transparent starting rates in INR with free consultation."
+  }
+}

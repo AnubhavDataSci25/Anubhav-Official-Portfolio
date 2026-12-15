@@ -1,0 +1,159 @@
+[
+  {
+    "slug": "open-vs-closed-llms-how-to-choose",
+    "title": "Open vs Closed LLMs: How to Choose the Right One for Your Project",
+    "category": "AI Automation",
+    "date": "2026-11-21",
+    "dateLabel": "21 Nov 2026",
+    "minutes": 12,
+    "excerpt": "\"Which LLM is best?\" is the wrong question. Here is how to choose between open-weight and closed models using cost, privacy, control, and licensing.",
+    "cover": "/media/blog/open-vs-closed-llms-banner.webp",
+    "alt": "Illustration of two paths, open and closed AI models, leading to one decision",
+    "author": "Anubhav Yadav",
+    "description": "Open-weight or closed API? A practical guide to choosing an LLM by cost, privacy, quality, customization, and risk, with a calculator and decision helper.",
+    "related": [
+      "local-rag-500-pdf-manuals",
+      "llm-evals-rag-qa-bots-guide"
+    ]
+  },
+  {
+    "slug": "local-rag-500-pdf-manuals",
+    "title": "Building a Local RAG System over 500 PDF Manuals: Trade-offs in Chunking, Embeddings, and Cost",
+    "category": "Data Science",
+    "date": "2026-11-14",
+    "dateLabel": "14 Nov 2026",
+    "minutes": 14,
+    "excerpt": "500 PDF manuals is a different problem from a demo. Here are the real trade-offs in chunking, embeddings, and cost, with code and an animated pipeline.",
+    "cover": "/media/blog/local-rag-banner.webp",
+    "alt": "Illustration of PDF manuals being split into chunks, embedded, and searched",
+    "author": "Anubhav Yadav",
+    "description": "A practical guide to building a local RAG system over hundreds of PDF manuals: chunking, embeddings, hybrid search, memory, cost math, and evaluation.",
+    "related": [
+      "llm-evals-rag-qa-bots-guide",
+      "open-vs-closed-llms-how-to-choose"
+    ]
+  },
+  {
+    "slug": "llm-evals-rag-qa-bots-guide",
+    "title": "LLM Evals Explained: How to Measure RAG and Q&A Bots (What I Learned Building LLM-EvalHub)",
+    "category": "Data Science",
+    "date": "2026-10-30",
+    "dateLabel": "30 Oct 2026",
+    "minutes": 12,
+    "excerpt": "“Looks good to me” is not an evaluation. Here is how to measure RAG and Q&A bots properly, plus what I learned building my own eval platform.",
+    "cover": "/media/blog/llm-evals-banner.webp",
+    "alt": "Illustration of an LLM evaluation pipeline with metrics and an improvement loop",
+    "author": "Anubhav Yadav",
+    "description": "A beginner-friendly guide to LLM evals: metrics for RAG and Q&A bots, LLM-as-judge pitfalls, failure analysis, and lessons from building LLM-EvalHub.",
+    "related": [
+      "local-rag-500-pdf-manuals",
+      "ml-model-95-accuracy-still-fails"
+    ]
+  },
+  {
+    "slug": "ml-model-95-accuracy-still-fails",
+    "title": "Why Your ML Model Has 95% Accuracy and Still Fails in Real Life",
+    "category": "Data Science",
+    "date": "2026-10-22",
+    "dateLabel": "22 Oct 2026",
+    "minutes": 9,
+    "excerpt": "A model that scores 95% in your notebook can still fail in production. Here are the five most common reasons, with runnable Python examples and fixes.",
+    "cover": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+    "alt": "Machine learning model with high accuracy but poor real-world results",
+    "author": "Anubhav Yadav",
+    "description": "High accuracy can hide a useless model. Learn the 5 common reasons ML models fail in real life, with Python examples and fixes you can apply today.",
+    "related": [
+      "llm-evals-rag-qa-bots-guide",
+      "gemini-4-argon-explained",
+      "data-cleaning-mistakes-ml"
+    ]
+  },
+  {
+    "slug": "gemini-4-argon-explained",
+    "title": "Gemini 4 Argon Explained: Google's New Frontier AI Model in Simple Words",
+    "category": "AI Automation",
+    "date": "2026-10-15",
+    "dateLabel": "15 Oct 2026",
+    "minutes": 8,
+    "excerpt": "Google's new flagship model can write up to 1 million tokens in one response. Here is what that means, who can use it, and what to take with a pinch of salt.",
+    "cover": "/media/Gemini_4_argon.jpg",
+    "alt": "Gemini 4 Argon model explained",
+    "author": "Anubhav Yadav",
+    "description": "What is Google's Gemini 4 Argon? A simple guide to its 1M-token output, benchmarks, pricing, who can use it, and what it means for developers.",
+    "related": [
+      "ml-model-95-accuracy-still-fails",
+      "using-ai-to-draft-technical-docs",
+      "whatsapp-automation-small-business"
+    ]
+  },
+  {
+    "slug": "using-ai-to-draft-technical-docs",
+    "title": "Using AI to Draft Technical Docs Without Sounding Like AI",
+    "category": "Technical Writing",
+    "date": "2026-10-13",
+    "dateLabel": "13 Oct 2026",
+    "minutes": 7,
+    "excerpt": "AI can write a first draft in seconds, but unchecked drafts are generic and sometimes wrong. Here is the workflow I use to edit and verify them.",
+    "cover": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80",
+    "alt": "Writer editing an AI-generated document draft",
+    "author": "Anubhav Yadav",
+    "description": "A practical workflow for drafting technical documentation with AI, then editing and fact-checking it so it reads like a human expert wrote it.",
+    "related": [
+      "gemini-4-argon-explained",
+      "whatsapp-automation-small-business",
+      "technical-blog-posts-that-rank"
+    ]
+  },
+  {
+    "slug": "whatsapp-automation-small-business",
+    "title": "How Small Businesses Can Automate WhatsApp Replies for Free",
+    "category": "AI Automation",
+    "date": "2026-10-02",
+    "dateLabel": "Oct 2, 2026",
+    "minutes": 5,
+    "excerpt": "Learn how to capture leads and save hours of manual replying using simple, low-cost AI automation workflows and Python webhooks.",
+    "cover": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80",
+    "alt": "WhatsApp messaging on mobile screen",
+    "author": "Anubhav Yadav",
+    "description": "Learn how small businesses can automate WhatsApp replies and customer lead capture for free using Python, webhooks, and AI automation.",
+    "related": [
+      "using-ai-to-draft-technical-docs",
+      "data-cleaning-mistakes-ml",
+      "technical-blog-posts-that-rank"
+    ]
+  },
+  {
+    "slug": "data-cleaning-mistakes-ml",
+    "title": "5 Data Cleaning Mistakes That Ruin Your ML Model",
+    "category": "Data Science",
+    "date": "2026-09-28",
+    "dateLabel": "Sep 28, 2026",
+    "minutes": 6,
+    "excerpt": "Garbage in, garbage out. Discover the most common preprocessing errors and data leakage traps that secretly destroy predictive accuracy.",
+    "cover": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+    "alt": "Data visualization dashboards and analytics graphs",
+    "author": "Anubhav Yadav",
+    "description": "Discover the 5 critical data cleaning mistakes that secretly ruin ML model accuracy and learn how to prevent data leakage and skewed predictions.",
+    "related": [
+      "whatsapp-automation-small-business",
+      "technical-blog-posts-that-rank"
+    ]
+  },
+  {
+    "slug": "technical-blog-posts-that-rank",
+    "title": "How to Write Technical Blog Posts That Rank on Google",
+    "category": "Technical Writing",
+    "date": "2026-09-15",
+    "dateLabel": "Sep 15, 2026",
+    "minutes": 5,
+    "excerpt": "Combine developer-friendly code snippets with strategic SEO best practices to craft authoritative content that drives organic traffic.",
+    "cover": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80",
+    "alt": "Desk setup with laptop showing code and notebook",
+    "author": "Anubhav Yadav",
+    "description": "Master developer-focused SEO and technical writing. Learn how to craft skimmable, code-rich articles that rank on Google and engage engineers.",
+    "related": [
+      "data-cleaning-mistakes-ml",
+      "whatsapp-automation-small-business"
+    ]
+  }
+]

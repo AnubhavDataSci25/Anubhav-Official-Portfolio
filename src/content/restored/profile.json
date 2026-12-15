@@ -1,0 +1,520 @@
+{
+  "roles": [
+    "Aspiring Data Analyst",
+    "Data Science Enthusiast",
+    "Insight Seeker"
+  ],
+  "featuredProjects": [
+    {
+      "slug": "legal-hr-assistant",
+      "summary": "Enterprise RAG system combining vector similarity search with BM25 lexical ranking and a Cross-Encoder for citation-grounded policy Q&A.",
+      "status": "In Dev",
+      "metric": ""
+    },
+    {
+      "slug": "clat-oracle-ai",
+      "summary": "Full-stack exam preparation engine using modular FastAPI and Qdrant vector retrieval to generate passage-question clusters dynamically.",
+      "status": "Live",
+      "metric": ""
+    },
+    {
+      "slug": "kaushal-ai",
+      "summary": "Predictive career guidance recommendation engine utilizing ensemble classifiers (Random Forest, XGBoost) and MLflow tracking.",
+      "status": "Complete",
+      "metric": ""
+    }
+  ],
+  "education": [
+    {
+      "title": "MCA in Data Science",
+      "organization": "Chandigarh University",
+      "period": "2025 — 2027",
+      "paragraphs": [
+        "CGPA: 8.55/10",
+        "Pursuing advanced studies in data science, focusing on deep learning, big data, and AI ethics."
+      ],
+      "responsibilities": []
+    },
+    {
+      "title": "BCA in Data Science",
+      "organization": "SRM Institute of Science and Technology",
+      "period": "2022 — 2025",
+      "paragraphs": [
+        "CGPA: 9.67/10",
+        "Focused on statistics, machine learning, and data visualization. Ranked 1st in the academic sessions 2022-23 and 2023-24."
+      ],
+      "responsibilities": []
+    },
+    {
+      "title": "Higher Secondary Education",
+      "organization": "Science Stream",
+      "period": "2020 — 2022",
+      "paragraphs": [
+        "Percentage: 85.4%",
+        "Completed with a focus on Mathematics and Computer Science, building a strong analytical foundation."
+      ],
+      "responsibilities": []
+    }
+  ],
+  "experience": [
+    {
+      "title": "Data Science Intern",
+      "organization": "Uniconverge Technologies",
+      "period": "1st June 2023 — 15th July 2023",
+      "paragraphs": [],
+      "responsibilities": [
+        "Conducted Exploratory Data Analysis (EDA) on diverse datasets.",
+        "Built and evaluated multiple machine learning models including Linear Regression, Random Forest, and Support Vector Regression, improving model accuracy by 25% through hyperparameter tuning.",
+        "Designed interactive Power BI dashboards for business stakeholders."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "title": "Languages & Analysis",
+      "tools": [
+        "C",
+        "Python",
+        "R",
+        "SQL",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn"
+      ]
+    },
+    {
+      "title": "ML & Visualization",
+      "tools": [
+        "Scikit-Learn",
+        "RAG",
+        "LLM",
+        "NLTK (NLP)",
+        "TensorFlow",
+        "Keras",
+        "Tableau",
+        "Power BI",
+        "Plotly"
+      ]
+    },
+    {
+      "title": "Dev & Databases",
+      "tools": [
+        "Docker",
+        "Git/GitHub",
+        "Flask",
+        "PostgreSQL",
+        "BigQuery",
+        "MLOps",
+        "VectorDB"
+      ]
+    },
+    {
+      "title": "Writing & Automation",
+      "tools": [
+        "Technical Writing",
+        "SEO Writing",
+        "n8n",
+        "Zapier",
+        "Google Apps Script",
+        "Streamlit"
+      ]
+    }
+  ],
+  "credentials": [
+    {
+      "title": "IBM Data Science Professional",
+      "issuer": "IBM & Coursera",
+      "date": "2025",
+      "credential": "https://coursera.org/share/2053d9ac732bb56b8618057fbc7e0ecc",
+      "group": "Data & Analytics"
+    },
+    {
+      "title": "Google Data Analytics Professional",
+      "issuer": "Google & Coursera",
+      "date": "2024",
+      "credential": "https://www.credly.com/badges/1f5485ee-284d-4f44-9b8b-28f85a829103/public_url",
+      "group": "Data & Analytics"
+    },
+    {
+      "title": "SQL (Basic)",
+      "issuer": "HackerRank",
+      "date": "2024",
+      "credential": "https://www.hackerrank.com/certificates/63fbf23d97df",
+      "group": "Data & Analytics"
+    },
+    {
+      "title": "Python & SQL Bootcamp",
+      "issuer": "Udemy",
+      "date": "2023 & 2024",
+      "credential": "https://www.udemy.com/certificate/UC-3c6185b0-b57e-4905-8b81-d8f61da03749/",
+      "group": "Data & Analytics"
+    },
+    {
+      "title": "Machine Learning Specialization",
+      "issuer": "DeepLearning.AI & Coursera",
+      "date": "2024",
+      "credential": "https://coursera.org/share/4fa15fdff7bffa0906e077fce46dddb1",
+      "group": "Machine Learning"
+    },
+    {
+      "title": "IBM Machine Learning Professional",
+      "issuer": "IBM & Coursera",
+      "date": "2026",
+      "credential": "https://coursera.org/share/91b06e719a88ac682bf04dcbacc47ce4",
+      "group": "Machine Learning"
+    },
+    {
+      "title": "Computer Vision with OpenCV",
+      "issuer": "Udemy",
+      "date": "2024",
+      "credential": "https://www.udemy.com/certificate/UC-b4598723-b93c-4337-92fa-894cfd681029/",
+      "group": "GenAI & Computer Vision"
+    },
+    {
+      "title": "Career Essentials in Generative AI",
+      "issuer": "LinkedIn Learning",
+      "date": "2023",
+      "credential": null,
+      "group": "GenAI & Computer Vision"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Overall Batch Rank 1",
+      "details": [
+        "Recognized for outstanding scholastic performance and maintaining the highest academic standing (CGPA: 9.67/10) throughout the entire batch of 2022–2025 at SRM Institute of Science and Technology."
+      ],
+      "context": "",
+      "credential": null,
+      "assetPath": "images/achievements/overall-batch-rank-1.png"
+    },
+    {
+      "title": "HackHound 3.0",
+      "details": [
+        "Award: Best Use of GenAI",
+        "What I built: Margdarshak.AI — AI-driven platform assists students in selecting the best courses for career advancement using Generative AI."
+      ],
+      "context": "Feb 2025",
+      "credential": "https://drive.google.com/file/d/1ImFnzL3CheN6ug079Pw5kwU5C3ecCdpJ/view?usp=drive_link",
+      "assetPath": "images/achievements/hackhound-3.png"
+    },
+    {
+      "title": "Hack-Code 2024",
+      "details": [
+        "Result: 2nd Position",
+        "What I built: EcoTracker — Monitor Carbon Footprint with this platform."
+      ],
+      "context": "Feb 2024",
+      "credential": "https://drive.google.com/file/d/10w2yG7JC_inW4I-BxwrQSIoL1cgs7L8p/view?usp=drive_link",
+      "assetPath": "images/achievements/hack-code-2024.png"
+    },
+    {
+      "title": "AI For Impact APAC",
+      "details": [
+        "Google Cloud Participant",
+        "What I built: \"DostAI\", our AI-powered mental health assistant designed to empower healthcare workers."
+      ],
+      "context": "Dec 2024",
+      "credential": "https://drive.google.com/file/d/1nleEItBEEnnxN9z9yvXTkDlGiA5AtFEB/view?usp=drive_link",
+      "assetPath": "images/achievements/ai-for-impact.png"
+    },
+    {
+      "title": "CodeJam Hackathon 2025",
+      "details": [
+        "Scale: 120+ Participants • 30+ Competing Teams",
+        "Supervised event logistics, mentorship scheduling, and technical evaluation for a department-wide hackathon, leading an organizing committee of 8 team members."
+      ],
+      "context": "Role: Event Coordinator",
+      "credential": null,
+      "assetPath": "images/achievements/codejam-2025.png"
+    },
+    {
+      "title": "Quiz Mantra Event",
+      "details": [
+        "Scale: 50+ Participants • 25 Teams",
+        "Spearheaded the planning and execution of a competitive technical quiz covering algorithms and data science concepts, orchestrating question sets and live score tabulation."
+      ],
+      "context": "Role: Event Coordinator",
+      "credential": null,
+      "assetPath": "images/achievements/quiz-mantra.png"
+    }
+  ],
+  "achievementStats": [
+    {
+      "value": "3",
+      "label": "Academic Rank 1s"
+    },
+    {
+      "value": "4",
+      "label": "Hackathons"
+    },
+    {
+      "value": "1",
+      "label": "National Award"
+    },
+    {
+      "value": "2",
+      "label": "Events Coordinated"
+    }
+  ],
+  "about": {
+    "title": "Harnessing the Power of Data to Innovate and Inspire",
+    "intro": [
+      "<p class=\"text-primary fw-bold small text-uppercase mb-2\">ABOUT ME</p>",
+      "<p class=\"text-secondary mb-4\">\n                        Hello, I’m <strong>Anubhav Yadav</strong>, a data science practitioner and AI automation specialist based in <strong>Mohali, Punjab, India</strong>. I specialize in identifying hidden patterns in complex datasets, building predictive ML pipelines, and designing production-ready automated systems.\n                    </p>",
+      "<p class=\"text-secondary mb-4\">\n                        With hands-on experience in analytical storytelling, model evaluation, and modern AI architectures like RAG and agentic workflows, I bridge the gap between raw unstructured data and high-impact business decisions.\n                    </p>",
+      "<div class=\"row g-4 mb-4\">\n<div class=\"col-md-6\">\n<div class=\"d-flex align-items-start\">\n<div class=\"bg-light p-3 rounded-3 me-3 text-primary\">\n<i class=\"fas fa-graduation-cap fa-lg\"></i>\n</div>\n<div>\n<h6 class=\"fw-bold mb-1\">Education &amp; Background</h6>\n<p class=\"small text-muted mb-0\">\n                                        Pursuing MCA in Data Science at Chandigarh University. Completed BCA in Data Science from SRM Institute of Science and Technology, graduating ranked 1st in the batch. Built a strong foundation across mathematics, statistics, and machine learning.\n                                    </p>\n</div>\n</div>\n</div>\n<div class=\"col-md-6\">\n<div class=\"d-flex align-items-start\">\n<div class=\"bg-light p-3 rounded-3 me-3 text-primary\">\n<i class=\"fas fa-briefcase fa-lg\"></i>\n</div>\n<div>\n<h6 class=\"fw-bold mb-1\">Professional Experience</h6>\n<p class=\"small text-muted mb-0\">\n                                        Data Science Intern at Uniconverge Technologies, specializing in exploratory data analysis (EDA), predictive classification modeling, and interactive Power BI business dashboards.\n                                    </p>\n</div>\n</div>\n</div>\n</div>",
+      "<p class=\"text-secondary mb-4\">\n                        I am an avid explorer of generative AI paradigms, conversational agents, and full-stack integration frameworks (FastAPI, React, Streamlit). Outside work, I enjoy listening to music, watching cinema, and playing cricket—always balancing technical rigor with curiosity and creative problem-solving.\n                    </p>"
+    ],
+    "sections": [
+      {
+        "title": "How I Can Help You",
+        "html": "<section class=\"py-5 bg-light-soft\" id=\"how-i-can-help\">\n<div class=\"container animate-fade-in\">\n<div class=\"text-center mb-5\">\n<div class=\"underline mx-auto mb-3\"></div>\n<p class=\"text-secondary small mx-auto\">\n                    Translating complex technical concepts and raw datasets into high-performing, business-ready deliverables.\n                </p>\n</div>\n<div class=\"row g-4 text-center\">\n\n<div class=\"col-md-4\">\n<div class=\"project-card p-4 p-lg-5 h-100 bg-white rounded-4 shadow-sm border d-flex flex-column justify-content-between\">\n<div>\n<div class=\"mb-3\"><i class=\"fas fa-pen-nib fa-2x text-primary\"></i></div>\n<h5 class=\"fw-bold mb-2\">Technical Articles That Rank</h5>\n<p class=\"text-secondary small mb-4\">\n                                In-depth developer guides, SEO tutorials, and API documentation designed to rank organically on Google and engage engineers.\n                            </p>\n</div>\n<div>\n<a class=\"text-primary fw-bold small text-decoration-none\" href=\"/services/\">\n                                Explore Writing Services <i class=\"fas fa-arrow-right ms-1\"></i>\n</a>\n</div>\n</div>\n</div>\n\n<div class=\"col-md-4\">\n<div class=\"project-card p-4 p-lg-5 h-100 bg-white rounded-4 shadow-sm border d-flex flex-column justify-content-between\">\n<div>\n<div class=\"mb-3\"><i class=\"fas fa-brain fa-2x text-primary\"></i></div>\n<h5 class=\"fw-bold mb-2\">ML &amp; Data Projects</h5>\n<p class=\"text-secondary small mb-4\">\n                                End-to-end data pipelines, custom predictive machine learning models, and interactive KPI analytics dashboards.\n                            </p>\n</div>\n<div>\n<a class=\"text-primary fw-bold small text-decoration-none\" href=\"/services/\">\n                                Explore Data Science Services <i class=\"fas fa-arrow-right ms-1\"></i>\n</a>\n</div>\n</div>\n</div>\n\n<div class=\"col-md-4\">\n<div class=\"project-card p-4 p-lg-5 h-100 bg-white rounded-4 shadow-sm border d-flex flex-column justify-content-between\">\n<div>\n<div class=\"mb-3\"><i class=\"fas fa-robot fa-2x text-info\"></i></div>\n<h5 class=\"fw-bold mb-2\">Chatbots &amp; Automation for Small Businesses</h5>\n<p class=\"text-secondary small mb-4\">\n                                Custom WhatsApp and web chatbots, automated lead qualification, and CRM workflows that save hours every week.\n                            </p>\n</div>\n<div>\n<a class=\"text-primary fw-bold small text-decoration-none\" href=\"/services/\">\n                                Explore Automation Services <i class=\"fas fa-arrow-right ms-1\"></i>\n</a>\n</div>\n</div>\n</div>\n</div>\n</div>\n</section>"
+      },
+      {
+        "title": "Core Competencies",
+        "html": "<section class=\"py-5\" id=\"skill-proficiency\">\n<div class=\"container\">\n<div class=\"text-center mb-5\">\n<span class=\"text-primary fw-semibold small text-uppercase tracking-wider\">Proficiency</span>\n<div class=\"underline mx-auto mb-3\"></div>\n<p class=\"text-secondary small mx-auto\">\n                    Hands-on engineering expertise across model training, data analysis, generative AI architectures, and technical communication.\n                </p>\n</div>\n<div class=\"row g-4 justify-content-center\">\n<div class=\"col-lg-5 col-md-6\">\n<div class=\"card p-4 rounded-4 shadow-sm border h-100 bg-white\">\n<h5 class=\"fw-bold mb-4\"><i class=\"fas fa-brain text-primary me-2\"></i>Data &amp; AI Modeling</h5>\n<div class=\"skill-bar-container\">\n<div class=\"d-flex justify-content-between mb-1\">\n<span class=\"small fw-semibold\">Python (NumPy, Pandas, Matplotlib)</span>\n<span class=\"small text-secondary fw-semibold\">90%</span>\n</div>\n<div class=\"skill-bar-track\">\n<div class=\"skill-bar-fill\"></div>\n</div>\n</div>\n<div class=\"skill-bar-container\">\n<div class=\"d-flex justify-content-between mb-1\">\n<span class=\"small fw-semibold\">Machine Learning (Scikit-Learn, XGBoost)</span>\n<span class=\"small text-secondary fw-semibold\">85%</span>\n</div>\n<div class=\"skill-bar-track\">\n<div class=\"skill-bar-fill\"></div>\n</div>\n</div>\n<div class=\"skill-bar-container mb-0\">\n<div class=\"d-flex justify-content-between mb-1\">\n<span class=\"small fw-semibold\">Generative AI &amp; RAG (LangChain, Groq, ChromaDB)</span>\n<span class=\"small text-secondary fw-semibold\">85%</span>\n</div>\n<div class=\"skill-bar-track\">\n<div class=\"skill-bar-fill\"></div>\n</div>\n</div>\n</div>\n</div>\n<div class=\"col-lg-5 col-md-6\">\n<div class=\"card p-4 rounded-4 shadow-sm border h-100 bg-white\">\n<h5 class=\"fw-bold mb-4\"><i class=\"fas fa-tools text-primary me-2\"></i>Analytics, Ops &amp; Writing</h5>\n<div class=\"skill-bar-container\">\n<div class=\"d-flex justify-content-between mb-1\">\n<span class=\"small fw-semibold\">Technical Writing &amp; Developer Guides</span>\n<span class=\"small text-secondary fw-semibold\">92%</span>\n</div>\n<div class=\"skill-bar-track\">\n<div class=\"skill-bar-fill\"></div>\n</div>\n</div>\n<div class=\"skill-bar-container\">\n<div class=\"d-flex justify-content-between mb-1\">\n<span class=\"small fw-semibold\">SQL Queries &amp; Power BI Analytics</span>\n<span class=\"small text-secondary fw-semibold\">88%</span>\n</div>\n<div class=\"skill-bar-track\">\n<div class=\"skill-bar-fill\"></div>\n</div>\n</div>\n<div class=\"skill-bar-container mb-0\">\n<div class=\"d-flex justify-content-between mb-1\">\n<span class=\"small fw-semibold\">API Engineering &amp; Automation (FastAPI, n8n)</span>\n<span class=\"small text-secondary fw-semibold\">85%</span>\n</div>\n<div class=\"skill-bar-track\">\n<div class=\"skill-bar-fill\"></div>\n</div>\n</div>\n</div>\n</div>\n</div>\n</div>\n</section>"
+      },
+      {
+        "title": "My Journey",
+        "html": "<section class=\"py-5\" id=\"my-journey\">\n<div class=\"container animate-fade-in\">\n<div class=\"text-center mb-5\">\n<div class=\"underline mx-auto mb-3\"></div>\n<p class=\"text-secondary small\">Key milestones across academics, industry experience, and hackathon achievements.</p>\n</div>\n<div class=\"journey-timeline\">\n\n<div class=\"journey-item\">\n<div class=\"journey-dot\"><i class=\"fas fa-award\"></i></div>\n<div class=\"journey-card p-4 rounded-4 shadow-sm\">\n<div class=\"d-flex justify-content-between align-items-center mb-2\">\n<h5 class=\"fw-bold mb-0\">BCA in Data Science — SRM Institute of Science and Technology</h5>\n<span class=\"badge bg-light text-primary border rounded-pill\">2022</span>\n</div>\n<p class=\"text-secondary small mb-0\">\n                            Graduated <strong>ranked 1st in the batch</strong>, establishing rigorous foundations in probability, statistical analysis, computer science, and algorithmic problem-solving.\n                        </p>\n</div>\n</div>\n\n<div class=\"journey-item\">\n<div class=\"journey-dot\"><i class=\"fas fa-laptop-code\"></i></div>\n<div class=\"journey-card p-4 rounded-4 shadow-sm\">\n<div class=\"d-flex justify-content-between align-items-center mb-2\">\n<h5 class=\"fw-bold mb-0\">Data Science Intern — Uniconverge Technologies</h5>\n<span class=\"badge bg-light text-primary border rounded-pill\">Industry Experience</span>\n</div>\n<p class=\"text-secondary small mb-0\">\n                            Spearheaded exploratory data analysis on real-world datasets, trained supervised classification algorithms, and designed interactive Power BI dashboards for operational stakeholders.\n                        </p>\n</div>\n</div>\n\n<div class=\"journey-item\">\n<div class=\"journey-dot\"><i class=\"fas fa-trophy\"></i></div>\n<div class=\"journey-card p-4 rounded-4 shadow-sm\">\n<div class=\"d-flex justify-content-between align-items-center mb-2\">\n<h5 class=\"fw-bold mb-0\">Hackathon Wins &amp; GenAI Recognition</h5>\n<span class=\"badge bg-light text-primary border rounded-pill\">National &amp; Global</span>\n</div>\n<p class=\"text-secondary small mb-0\">\n                            Won the <strong>National Level Hackathon GenAI Award</strong> and secured <strong>Top 98 international rank</strong> in the Google Cloud APAC AI for Impact Hackathon, developing scalable solutions under rapid time constraints.\n                        </p>\n</div>\n</div>\n\n<div class=\"journey-item\">\n<div class=\"journey-dot\"><i class=\"fas fa-user-graduate\"></i></div>\n<div class=\"journey-card p-4 rounded-4 shadow-sm\">\n<div class=\"d-flex justify-content-between align-items-center mb-2\">\n<h5 class=\"fw-bold mb-0\">MCA in Data Science — Chandigarh University</h5>\n<span class=\"badge bg-light text-primary border rounded-pill\">2025</span>\n</div>\n<p class=\"text-secondary small mb-0\">\n                            Pursuing Master's degree with a focus on advanced deep learning, Retrieval-Augmented Generation (RAG) pipelines, and end-to-end full-stack AI deployment.\n                        </p>\n</div>\n</div>\n</div>\n</div>\n</section>"
+      },
+      {
+        "title": "Interests & Creative Pursuits",
+        "html": "<section class=\"py-5\" id=\"beyond-code\">\n<div class=\"container\">\n<div class=\"text-center mb-5\">\n<span class=\"text-primary fw-semibold small text-uppercase tracking-wider\">Beyond The Data</span>\n<div class=\"underline mx-auto mb-3\"></div>\n<p class=\"text-secondary small mx-auto\">\n                    How diverse passions outside development fuel continuous curiosity, strategic thinking, and creative problem-solving.\n                </p>\n</div>\n<div class=\"row g-4 text-center\">\n<div class=\"col-md-6 col-lg-3\">\n<div class=\"card p-4 rounded-4 shadow-sm border h-100 bg-white\">\n<div class=\"mb-3\"><i class=\"fas fa-robot fa-2x text-primary\"></i></div>\n<h6 class=\"fw-bold mb-2\">GenAI Paradigms</h6>\n<p class=\"text-secondary small mb-0\">Testing novel autonomous agent frameworks, local inference models, and modern tool calling.</p>\n</div>\n</div>\n<div class=\"col-md-6 col-lg-3\">\n<div class=\"card p-4 rounded-4 shadow-sm border h-100 bg-white\">\n<div class=\"mb-3\"><i class=\"fas fa-baseball-ball fa-2x text-success\"></i></div>\n<h6 class=\"fw-bold mb-2\">Cricket</h6>\n<p class=\"text-secondary small mb-0\">Playing and following cricket—appreciating tactical strategy, team field awareness, and competitive spirit.</p>\n</div>\n</div>\n<div class=\"col-md-6 col-lg-3\">\n<div class=\"card p-4 rounded-4 shadow-sm border h-100 bg-white\">\n<div class=\"mb-3\"><i class=\"fas fa-film fa-2x text-info\"></i></div>\n<h6 class=\"fw-bold mb-2\">Cinema &amp; Stories</h6>\n<p class=\"text-secondary small mb-0\">Immersing in world cinema, innovative storytelling arcs, and compelling audiovisual pacing.</p>\n</div>\n</div>\n<div class=\"col-md-6 col-lg-3\">\n<div class=\"card p-4 rounded-4 shadow-sm border h-100 bg-white\">\n<div class=\"mb-3\"><i class=\"fas fa-headphones-alt fa-2x text-warning\"></i></div>\n<h6 class=\"fw-bold mb-2\">Music &amp; Focus</h6>\n<p class=\"text-secondary small mb-0\">Listening to music to anchor deep focus and spark inspiration during intensive debugging sessions.</p>\n</div>\n</div>\n</div>\n</div>\n</section>"
+      },
+      {
+        "title": "Highlights",
+        "html": "<section class=\"py-5 bg-light-soft border-top border-bottom\">\n<div class=\"container\">\n<div class=\"row text-center g-4\">\n<div class=\"col-md-4 animate-fade-in\">\n<h2 class=\"fw-bold text-primary mb-1\">4+</h2>\n<p class=\"text-muted fw-semibold mb-0\">Hackathons Participated</p>\n</div>\n<div class=\"col-md-4 animate-fade-in\">\n<h2 class=\"fw-bold text-primary mb-1\">National</h2>\n<p class=\"text-muted fw-semibold mb-0\">Level Hackathon GenAI Award Winner</p>\n</div>\n<div class=\"col-md-4 animate-fade-in\">\n<h2 class=\"fw-bold text-primary mb-1\">Top 98</h2>\n<p class=\"text-muted fw-semibold mb-0\">Google Cloud APAC AI for Impact International Hackathon</p>\n</div>\n</div>\n</div>\n</section>"
+      },
+      {
+        "title": "Let's Work Together",
+        "html": "<section class=\"py-5 text-center\">\n<div class=\"container animate-fade-in\">\n<div class=\"p-4 p-md-5 bg-white rounded-4 shadow-sm border mx-auto\">\n<p class=\"text-secondary mb-4 mx-auto\">\n                    Have an upcoming project, data challenge, or technical writing requirement? Let's connect to discuss how I can help bring your ideas to life.\n                </p>\n<div class=\"d-flex flex-wrap justify-content-center gap-3\">\n<a class=\"btn btn-primary btn-lg rounded-pill px-4 shadow\" href=\"/services/\">\n                        Explore Services <i class=\"fas fa-arrow-right ms-2\"></i>\n</a>\n<a class=\"btn btn-outline-dark btn-lg rounded-pill px-4\" href=\"/contact/\">\n                        Get in Touch\n                    </a>\n</div>\n</div>\n</div>\n</section>"
+      }
+    ]
+  },
+  "serviceIntro": "Transforming complex concepts into engaging content and raw data into intelligent, automated solutions.",
+  "prices": [
+    {
+      "title": "Technical Writing",
+      "items": [
+        {
+          "title": "Basic Article",
+          "price": "₹1,500",
+          "suffix": "/ article",
+          "features": [
+            "Up to 800 words",
+            "SEO-optimized keywords",
+            "1 Revision round",
+            "Full commercial rights"
+          ],
+          "popular": false
+        },
+        {
+          "title": "Standard Deep Dive",
+          "price": "₹3,000",
+          "suffix": "/ article",
+          "features": [
+            "Up to 1,500 words",
+            "Original research + code samples",
+            "2 Revision rounds",
+            "Social media snippets"
+          ],
+          "popular": true
+        },
+        {
+          "title": "Monthly Content Pack",
+          "price": "₹10,000",
+          "suffix": "/ month",
+          "features": [
+            "4 In-depth articles",
+            "Monthly content calendar",
+            "Priority delivery turnaround",
+            "Ongoing SEO consultation"
+          ],
+          "popular": false
+        }
+      ],
+      "context": [
+        "<a class=\"text-primary fw-bold text-decoration-none\" href=\"/blog/technical-blog-posts-that-rank/\">How to Write Technical Blog Posts That Rank <i class=\"fas fa-arrow-right ms-1 small\"></i></a>",
+        "<a class=\"text-primary fw-bold text-decoration-none\" href=\"/blog/data-cleaning-mistakes-ml/\">5 Data Cleaning Mistakes in ML <i class=\"fas fa-arrow-right ms-1 small\"></i></a>"
+      ]
+    },
+    {
+      "title": "Data Science & ML",
+      "items": [
+        {
+          "title": "Starter Analytics",
+          "price": "₹5,000",
+          "suffix": "",
+          "features": [
+            "Data cleaning & auditing",
+            "Exploratory analysis report",
+            "Visual charts & KPI summary",
+            "Clean Jupyter notebook"
+          ],
+          "popular": false
+        },
+        {
+          "title": "Production ML Model",
+          "price": "₹15,000",
+          "suffix": "",
+          "features": [
+            "End-to-end ML pipeline",
+            "Cross-validation & metrics",
+            "Modular documented code",
+            "Model weights & deployment guide"
+          ],
+          "popular": true
+        },
+        {
+          "title": "Custom Enterprise",
+          "price": "₹25,000",
+          "suffix": "+",
+          "features": [
+            "Interactive Streamlit/Power BI app",
+            "Cloud pipeline integration",
+            "API endpoint deployment",
+            "Post-delivery training & support"
+          ],
+          "popular": false
+        }
+      ],
+      "context": [
+        "<a class=\"text-primary fw-bold text-decoration-none\" href=\"/projects/\">Kaushal AI (Career Recommendation System) <i class=\"fas fa-arrow-right ms-1 small\"></i></a>",
+        "<a class=\"text-primary fw-bold text-decoration-none\" href=\"/projects/\">Student Habit vs Academic Score Prediction <i class=\"fas fa-arrow-right ms-1 small\"></i></a>"
+      ]
+    },
+    {
+      "title": "AI Automation & Chatbots",
+      "items": [
+        {
+          "title": "Basic Automation",
+          "price": "₹4,000",
+          "suffix": "",
+          "features": [
+            "Single workflow automation",
+            "E.g. Lead capture to Google Sheets",
+            "Email notification triggers",
+            "Testing & handover"
+          ],
+          "popular": false
+        },
+        {
+          "title": "Business Chatbot",
+          "price": "₹10,000",
+          "suffix": "",
+          "features": [
+            "WhatsApp or Website AI Chatbot",
+            "Custom knowledge retrieval (RAG)",
+            "Lead qualification & routing",
+            "Full setup & onboarding"
+          ],
+          "popular": true
+        },
+        {
+          "title": "Maintenance & Care",
+          "price": "₹2,000",
+          "suffix": "/ month",
+          "features": [
+            "Monthly workflow monitoring",
+            "Prompt updates & fine-tuning",
+            "Bug fixes & API health checks",
+            "Priority support"
+          ],
+          "popular": false
+        }
+      ],
+      "context": [
+        "<a class=\"text-primary fw-bold text-decoration-none\" href=\"/projects/\">Legal &amp; HR Policy Assistant (Hybrid RAG) <i class=\"fas fa-arrow-right ms-1 small\"></i></a>",
+        "<a class=\"text-primary fw-bold text-decoration-none\" href=\"/projects/\">Victor AI (Voice-Driven Assistant) <i class=\"fas fa-arrow-right ms-1 small\"></i></a>"
+      ]
+    }
+  ],
+  "pricingIntro": "Starting rates in INR. Final investment depends on project scope. Every project starts with a free consultation.",
+  "serviceSections": [
+    {
+      "title": "How I Work",
+      "html": "<section class=\"py-5 bg-light-soft\">\n<div class=\"container\">\n<div class=\"row align-items-center\">\n<div class=\"col-lg-5 mb-5 mb-lg-0 animate-fade-in\">\n<p class=\"text-secondary\">A streamlined, transparent process designed to deliver high-quality results on time, every time.</p>\n</div>\n<div class=\"col-lg-6 offset-lg-1 animate-fade-in\">\n<div class=\"timeline-step\">\n<div class=\"timeline-icon\">1</div>\n<h5 class=\"fw-bold mb-1\">Discuss</h5>\n<p class=\"text-secondary small mb-0\">Free consultation to understand your goals, target audience, and specific requirements.</p>\n</div>\n<div class=\"timeline-step\">\n<div class=\"timeline-icon\">2</div>\n<h5 class=\"fw-bold mb-1\">Plan &amp; Quote</h5>\n<p class=\"text-secondary small mb-0\">I provide a detailed proposal, timeline, and transparent pricing structure.</p>\n</div>\n<div class=\"timeline-step\">\n<div class=\"timeline-icon\">3</div>\n<h5 class=\"fw-bold mb-1\">Build &amp; Review</h5>\n<p class=\"text-secondary small mb-0\">Iterative development or drafting with regular check-ins and opportunities for feedback.</p>\n</div>\n<div class=\"timeline-step\">\n<div class=\"timeline-icon\">4</div>\n<h5 class=\"fw-bold mb-1\">Deliver &amp; Support</h5>\n<p class=\"text-secondary small mb-0\">Final delivery of the product or content, followed by a period of post-delivery support.</p>\n</div>\n</div>\n</div>\n</div>\n</section>"
+    },
+    {
+      "title": "Why Work With Me?",
+      "html": "<section class=\"py-5\">\n<div class=\"container text-center animate-fade-in\">\n<div class=\"row g-4\">\n<div class=\"col-md-3\">\n<i class=\"fas fa-bolt fa-2x text-warning mb-3\"></i>\n<h6 class=\"fw-bold\">AI-Assisted Speed</h6>\n<p class=\"text-secondary small\">Leveraging modern AI tools to accelerate delivery while ensuring rigorous human quality checks.</p>\n</div>\n<div class=\"col-md-3\">\n<i class=\"fas fa-comments fa-2x text-primary mb-3\"></i>\n<h6 class=\"fw-bold\">Clear Communication</h6>\n<p class=\"text-secondary small\">No technical jargon unless required. I keep you updated at every stage of the project.</p>\n</div>\n<div class=\"col-md-3\">\n<i class=\"fas fa-file-invoice-dollar fa-2x text-success mb-3\"></i>\n<h6 class=\"fw-bold\">Transparent Pricing</h6>\n<p class=\"text-secondary small\">No hidden fees. You'll know exactly what you're paying for before work begins.</p>\n</div>\n<div class=\"col-md-3\">\n<i class=\"fas fa-life-ring fa-2x text-info mb-3\"></i>\n<h6 class=\"fw-bold\">Post-Delivery Support</h6>\n<p class=\"text-secondary small\">I don't just hand over the files and disappear. I offer support to ensure everything works smoothly.</p>\n</div>\n</div>\n</div>\n</section>"
+    },
+    {
+      "title": "Frequently Asked Questions",
+      "html": "<section class=\"py-5\">\n<div class=\"container animate-fade-in\">\n<div class=\"row justify-content-center\">\n<div class=\"col-lg-8\">\n<div class=\"accordion shadow-sm rounded-4 overflow-hidden\" id=\"faqAccordion\">\n\n<details id=\"collapseOne\"><summary>What is your typical turnaround time?</summary>\n                                    Turnaround time varies by scope. A standard 1,000-word technical article usually takes 3-5 business days. Small automation workflows take 1-2 weeks, while custom ML projects take 3+ weeks.\n                                </details>\n\n<details id=\"collapseTwo\"><summary>How many revisions do you include?</summary>\n                                    Most standard packages include 1-2 rounds of revisions to ensure the final deliverable perfectly aligns with your expectations. Additional revisions can be accommodated at an hourly rate.\n                                </details>\n\n<details id=\"collapseThree\"><summary>What are your payment terms?</summary>\n                                    For projects under ₹10,000, 100% upfront is standard. For larger projects, I require a 50% deposit to commence work, with the remaining 50% due upon project completion and your final approval.\n                                </details>\n\n<details id=\"collapseFour\"><summary>Do you sign NDAs (Non-Disclosure Agreements)?</summary>\n                                    Absolutely. I respect your privacy and the confidentiality of your proprietary data and business processes. I am happy to sign a standard NDA before discussing project specifics.\n                                </details>\n\n<details id=\"collapseFive\"><summary>Do you use AI tools?</summary>\n                                    Yes, I leverage cutting-edge AI tools to accelerate research, workflow scaffolding, and rapid iterations. However, every single deliverable, piece of code, dataset transformation, and written paragraph is personally reviewed, tested, and edited by me to guarantee high quality and production reliability.\n                                </details>\n\n<details id=\"collapseSix\"><summary>What do I need to provide to get started?</summary>\n                                    Getting started is simple. All that's needed is a short brief outlining your project goals, any existing materials (datasets, docs, code, or design assets), and your target timeline. We can iron out the finer requirements together during our free initial consultation.\n                                </details>\n</div>\n</div>\n</div>\n</div>\n</section>"
+    }
+  ],
+  "quiz": [
+    {
+      "name": "goal",
+      "title": "What is your primary goal?",
+      "options": [
+        {
+          "value": "automation",
+          "label": "Build AI tools or Automate workflows"
+        },
+        {
+          "value": "data",
+          "label": "Analyze data or Train ML models"
+        },
+        {
+          "value": "writing",
+          "label": "Publish tech articles or Documentation"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "title": "What is your project timeline?",
+      "options": [
+        {
+          "value": "urgent",
+          "label": "Urgent (Within 1 week)"
+        },
+        {
+          "value": "flexible",
+          "label": "Flexible (2 to 4 weeks)"
+        },
+        {
+          "value": "exploring",
+          "label": "Just exploring / Planning ahead"
+        }
+      ]
+    },
+    {
+      "name": "assets",
+      "title": "What do you have ready?",
+      "options": [
+        {
+          "value": "raw-data",
+          "label": "Raw data, spreadsheets or code"
+        },
+        {
+          "value": "docs",
+          "label": "Outline, topic notes, or specs"
+        },
+        {
+          "value": "idea",
+          "label": "Just an initial idea / problem"
+        }
+      ]
+    }
+  ],
+  "contactSteps": [
+    {
+      "title": "I read your message",
+      "description": "I review your goals, project scope, and specific technical requirements."
+    },
+    {
+      "title": "I reply within 24 hours",
+      "description": "You'll receive a thoughtful, direct response with preliminary thoughts and next steps."
+    },
+    {
+      "title": "Free consultation call",
+      "description": "We jump on a quick call or chat to align on deliverables, timeline, and pricing."
+    }
+  ]
+}

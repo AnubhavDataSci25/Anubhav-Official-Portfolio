@@ -1,0 +1,95 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/achievements.html",
+      "destination": "/achievements/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/data-cleaning-mistakes-ml.html",
+      "destination": "/blog/data-cleaning-mistakes-ml/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-4-argon-explained.html",
+      "destination": "/blog/gemini-4-argon-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/llm-evals-rag-qa-bots-guide.html",
+      "destination": "/blog/llm-evals-rag-qa-bots-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/local-rag-500-pdf-manuals.html",
+      "destination": "/blog/local-rag-500-pdf-manuals/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ml-model-95-accuracy-still-fails.html",
+      "destination": "/blog/ml-model-95-accuracy-still-fails/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/open-vs-closed-llms-how-to-choose.html",
+      "destination": "/blog/open-vs-closed-llms-how-to-choose/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/technical-blog-posts-that-rank.html",
+      "destination": "/blog/technical-blog-posts-that-rank/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/using-ai-to-draft-technical-docs.html",
+      "destination": "/blog/using-ai-to-draft-technical-docs/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/whatsapp-automation-small-business.html",
+      "destination": "/blog/whatsapp-automation-small-business/",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/projects.html",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/qualifications.html",
+      "destination": "/qualifications/",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/docs/Anubhav%20Yadav%20DS%20Resume%20Updated.pdf",
+      "destination": "/docs/Anubhav_Yadav_AI_Resume_Updated.pdf",
+      "permanent": true
+    }
+  ]
+}
