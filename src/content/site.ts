@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { profile } from "./portfolio";
 import originalSeo from "./original-seo.json";
 
-const originalOrigin = "https://anubhav-yadav-portfolio-website.vercel.app";
-export const siteUrl = new URL("/", process.env.SITE_URL || originalOrigin);
+export const siteUrl = new URL("https://anubhav-yadav-portfolio-seven.vercel.app/");
 export const indexable = process.env.VERCEL_ENV !== "preview" && process.env.SEO_NOINDEX !== "1";
 
 type OriginalMetadata = {

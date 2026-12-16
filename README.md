@@ -15,7 +15,7 @@ npm run build
 npm run preview
 ```
 
-Open [localhost:3000](http://localhost:3000). For production, serve `out/` from the site root with directory indexes and `404.html` as the host fallback. The production canonical origin defaults to the original Vercel portfolio. Set `SITE_URL` only if the production origin changes. Vercel preview builds and builds with `SEO_NOINDEX=1` are excluded from indexing.
+Open [localhost:3000](http://localhost:3000). For production, serve `out/` from the site root with directory indexes and `404.html` as the host fallback. Next.js generates `robots.txt` and `sitemap.xml` from the canonical origin in `src/content/site.ts`. The canonical origin is `https://anubhav-yadav-portfolio-seven.vercel.app/`. Vercel preview builds and builds with `SEO_NOINDEX=1` are excluded from indexing.
 
 The rebuild carries over the original search titles, descriptions, and Search Console verification file. `vercel.json` maps old HTML URLs to the corresponding new pages with permanent redirects. The static export also includes legacy HTML redirect pages for other static hosts.
 
