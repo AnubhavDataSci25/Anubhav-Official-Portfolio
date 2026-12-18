@@ -7,6 +7,7 @@ export type Profile = {
   email: string;
   github: string;
   linkedin: string;
+  instagram: string;
   whatsapp: string;
   projectWhatsapp: string;
 };
@@ -24,6 +25,7 @@ export const profile: Profile = {
   email: "anubhavyadav77ff@gmail.com",
   github: "https://github.com/AnubhavDataSci25",
   linkedin: "https://www.linkedin.com/in/anubhav-yadav-data-science/",
+  instagram: "https://www.instagram.com/anubhavv.701/",
   whatsapp: "https://wa.me/919105579003?text=Hi%20Anubhav%2C%20I%20visited%20your%20portfolio.",
   projectWhatsapp: "https://wa.me/919105579003?text=Hi%20Anubhav%2C%20I%20have%20a%20project%20in%20mind.",
 };

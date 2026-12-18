@@ -6,6 +6,7 @@ import { Arrow, PageHeading, PostList } from "@/components/portfolio";
 import { ArticleBody } from "@/components/article-body";
 import { PostCover } from "@/components/restored";
 import { StructuredData, personData, schemaContext } from "@/components/structured-data";
+import { prepareRestoredLinks } from "@/content/external-links";
 import { posts } from "@/content/restored";
 import { articleModified, pageMetadata, siteUrl, staticSlugs } from "@/content/site";
 
@@ -63,7 +64,7 @@ export default async function PostPage({ params }: Props) {
         <p className="article-meta"><Link href="/about/">{post.author}</Link> · <time dateTime={post.date}>{post.dateLabel}</time> · {post.minutes} min read</p>
       </PageHeading>
       <PostCover post={post} priority />
-      <ArticleBody html={article} slug={slug} />
+      <ArticleBody html={prepareRestoredLinks(article)} slug={slug} />
       {related.length > 0 && <section className="restored-section"><h2>Related articles</h2><PostList items={related} /></section>}
       <Link href="/blog/" className="text-link">Back to all writing <Arrow /></Link>
     </article>

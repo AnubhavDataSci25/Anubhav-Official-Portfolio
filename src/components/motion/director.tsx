@@ -19,7 +19,7 @@ function runEntrance(root: HTMLElement, play: (element: HTMLElement, transform: 
     [".home-hero .name-mask:nth-child(2) > span", nameStart, .77, .11, .68],
     [".home-hero .disciplines, .home-hero .hero-role", "translateY(12px)", .48, .16],
     [".hero-description > p:last-child", "translateY(13px)", .52, .22],
-    [".home-hero .actions > a, .home-hero-work", "translateY(13px) scale(.96)", .51, .28],
+    [".home-hero .hero-founder, .home-hero .actions > a, .home-hero-work", "translateY(13px) scale(.96)", .51, .28],
     [".hero-socials > a", "translateY(9px) scale(.95)", .48, .38],
     [".home-hero-halo", "scale(.96)", .76, .12, .62],
   ];

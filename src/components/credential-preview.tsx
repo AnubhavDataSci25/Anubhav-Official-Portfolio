@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
+import { externalLinkProps } from "@/content/external-links";
 import type { Credential } from "@/content/restored";
 import { easeOut, layoutSpring } from "./motion/presets";
 
@@ -42,7 +43,7 @@ export function CredentialPreview({ item }: { item: Credential }) {
           </div>
           <h3>{item.title}</h3>
           <p>{item.issuer} · {item.date}</p>
-          {item.credential && <a className="text-link" href={item.credential}>Open issuer’s credential page ↗</a>}
+          {item.credential && <a className="text-link" href={item.credential} {...externalLinkProps}>Open issuer’s credential page ↗</a>}
         </m.div>}
       </AnimatePresence>
     </dialog>

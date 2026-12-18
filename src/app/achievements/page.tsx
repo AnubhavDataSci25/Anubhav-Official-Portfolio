@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Arrow, PageHeading, ProofPoints } from "@/components/portfolio";
+import { externalLinkProps } from "@/content/external-links";
 import { restored } from "@/content/restored";
 import { pageMetadata } from "@/content/site";
 
@@ -17,7 +18,7 @@ export default function AchievementsPage() {
             {item.context && <p className="eyebrow"><span />{item.context}</p>}
             <h3>{item.title}</h3>
             {item.details.map((detail, index) => <p key={`${detail}-${index}`}>{detail}</p>)}
-            {item.credential && <a className="text-link" href={item.credential}>View certificate <Arrow /></a>}
+            {item.credential && <a className="text-link" href={item.credential} {...externalLinkProps}>View certificate <Arrow /></a>}
           </article>)}
         </div>
       </section>

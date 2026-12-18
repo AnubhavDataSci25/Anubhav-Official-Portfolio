@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { externalLinkProps, prepareRestoredLinks } from "@/content/external-links";
 import { type SourceSection, type Post, type Project, restored, resume } from "@/content/restored";
 import { Arrow } from "./portfolio";
 import { FilterCard } from "./filter";
@@ -12,7 +13,7 @@ export function RestoredSections({ sections }: { sections: SourceSection[] }) {
   return sections.map(({ title, html }) => (
     <section key={title} className="restored-section" data-reveal>
       <h2>{title}</h2>
-      <div className="source-copy" dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="source-copy" dangerouslySetInnerHTML={{ __html: prepareRestoredLinks(html) }} />
     </section>
   ));
 }
@@ -63,6 +64,6 @@ export function ProjectLinks({ project, detail = false }: { project: Project; de
     : project.links;
   if (project.slug === "victor-ai") return <p className="project-actions">The source repository is currently unavailable.</p>;
   return <ul className="project-actions">
-    {links.map((link) => <li key={link.url}><a href={link.url} className="text-link">{link.label} <Arrow /></a></li>)}
+    {links.map((link) => <li key={link.url}><a href={link.url} className="text-link" {...externalLinkProps}>{link.label} <Arrow /></a></li>)}
   </ul>;
 }

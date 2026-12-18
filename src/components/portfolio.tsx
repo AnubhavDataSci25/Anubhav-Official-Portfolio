@@ -3,10 +3,13 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { ViewTransition } from "react";
 import { FilterCard } from "./filter";
+import { externalLinkProps } from "@/content/external-links";
 import { type ProofPoint, profile, proof, services, skills } from "@/content/portfolio";
 import { type Post, type Project, type TimelineEntry, resume } from "@/content/restored";
 import { routes } from "@/content/site";
+import { studio } from "@/content/studio";
 import { Navigation } from "./controls";
+import { PersonalLinks } from "./social-links";
 
 export function Arrow({ direction = "diagonal" }: { direction?: "diagonal" | "down" | "right" | "up" }) {
   const arrows = { diagonal: "↗", down: "↓", right: "→", up: "↑" };
@@ -39,9 +42,8 @@ export function Footer() {
           </div>
           <nav aria-label="Footer navigation">{routes.slice(1).map((route) => <Link key={route.href} href={route.href} prefetch={false}>{route.label}</Link>)}</nav>
           <div className="footer-socials">
-            <a href={profile.github}>GitHub <Arrow /></a>
-            <a href={profile.linkedin}>LinkedIn <Arrow /></a>
-            <a href={profile.whatsapp}>WhatsApp <Arrow /></a>
+            <PersonalLinks whatsapp={profile.whatsapp} />
+            <a className="footer-studio" href={studio.website} {...externalLinkProps}>{studio.name} <Arrow /></a>
           </div>
         </div>
         <p className="footer-wordmark" aria-hidden="true">ANUBHAV YADAV</p>
@@ -150,7 +152,7 @@ export function ProjectCards({ items, showcase = false }: { items: readonly Proj
             <p>{project.summary}</p>
             <ul className="tags">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
             {!showcase && <div className="project-actions">
-              {project.slug !== "victor-ai" && project.links.map((link) => <a key={link.url} className="text-link" href={link.url}>{link.label} <Arrow /></a>)}
+              {project.slug !== "victor-ai" && project.links.map((link) => <a key={link.url} className="text-link" href={link.url} {...externalLinkProps}>{link.label} <Arrow /></a>)}
               <Link className="text-link" href={`/projects/${project.slug}/`} prefetch={false}>Case study <Arrow /></Link>
             </div>}
           </div>
@@ -219,7 +221,7 @@ export function ContactBand() {
         <p>Whether you need predictive ML models, custom AI automation, or high-ranking technical articles, let’s discuss your goals.</p>
         <div className="actions">
           <Link className="button button-light" href="/contact/" data-magnetic>Get in touch <Arrow /></Link>
-          <a className="button button-outline" href={profile.projectWhatsapp}>WhatsApp <Arrow /></a>
+          <a className="button button-outline" href={profile.projectWhatsapp} {...externalLinkProps}>WhatsApp <Arrow /></a>
         </div>
       </div>
     </section>

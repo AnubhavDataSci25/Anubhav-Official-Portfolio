@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { externalLinkProps } from "@/content/external-links";
+import { studio } from "@/content/studio";
 
 export function PortfolioGuide({ whatsapp }: { whatsapp: string }) {
   const panel = useRef<HTMLDetailsElement>(null);
@@ -34,8 +36,17 @@ export function PortfolioGuide({ whatsapp }: { whatsapp: string }) {
         <Link href="/blog/">Browse articles</Link>
         <Link href="/services/">Find a service</Link>
         <Link href="/contact/">Get in touch</Link>
-        <a href={whatsapp}>Chat on WhatsApp</a>
+        <a href={whatsapp} {...externalLinkProps}>Chat on WhatsApp</a>
       </nav>
+      <div className="guide-studio">
+        <h3>{studio.name}</h3>
+        <p>{studio.services}</p>
+        <nav aria-label="GridSpace Studio">
+          <a href={studio.website} {...externalLinkProps}>Visit GridSpace Studio ↗</a>
+          <a href={`mailto:${studio.email}`}>Email GridSpace Studio</a>
+          {studio.demos.map(({ label, url }) => <a key={url} href={url} {...externalLinkProps}>{label} ↗</a>)}
+        </nav>
+      </div>
     </div>
   </details>;
 }

@@ -44,8 +44,12 @@
   text-transform: uppercase;
 }
 .home-hero .hero-description > p:last-child { max-width: 36ch; font-size: .94rem; line-height: 1.48; }
+.home-hero .hero-description strong { color: var(--ink); }
+.home-hero .hero-founder { display: inline-block; margin-top: .75rem; color: var(--blue); font-size: .88rem; font-weight: 750; }
+.home-hero .hero-founder:hover { text-decoration: underline; text-underline-offset: .22em; }
 .home-hero .actions { margin-top: 1.05rem; gap: .65rem 1rem; }
 .home-hero .button-outline:hover { background-color: var(--soft); }
+.home-hero .studio-cta { color: var(--blue); }
 .home-hero .hero-socials { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .95rem; }
 .home-hero .hero-socials .text-link {
   border-color: var(--line);

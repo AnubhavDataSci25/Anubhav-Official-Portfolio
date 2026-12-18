@@ -3,10 +3,13 @@ import Image from "next/image";
 import { Arrow, ContactBand, PostList, ProjectCards, ProofPoints, SectionHeading, ServiceList, SkillList } from "@/components/portfolio";
 import { ResumeLink, TechnicalEcosystem } from "@/components/restored";
 import { ProfessionalRoles } from "@/components/motion/roles";
+import { StudioFeature } from "@/components/studio";
 import { StructuredData, personData, schemaContext } from "@/components/structured-data";
+import { externalLinkProps } from "@/content/external-links";
 import { profile } from "@/content/portfolio";
 import { featuredPosts, featuredProjects, restored } from "@/content/restored";
 import { pageMetadata, siteUrl } from "@/content/site";
+import { studio } from "@/content/studio";
 import "./home-hero.css";
 
 export const metadata = pageMetadata("Data Science, Technical Writing & AI Automation", profile.introduction, "/");
@@ -29,15 +32,19 @@ export default function Home() {
             <ul className="disciplines">{profile.disciplines.map((area) => <li key={area}>{area}</li>)}</ul>
             <div className="hero-description">
               <ProfessionalRoles roles={restored.roles} />
-              <p>{profile.introduction}</p>
+              <p><strong>Data Science &amp; AI Engineer.</strong> {profile.introduction}</p>
             </div>
+            <a href={studio.website} className="hero-founder" {...externalLinkProps}>Founder @ {studio.name}</a>
             <div className="actions">
               <Link href="/contact/" className="button button-outline" data-magnetic>Get in touch <Arrow /></Link>
               <ResumeLink />
+              <a href={studio.website} className="button button-outline studio-cta" {...externalLinkProps} data-magnetic>
+                Visit GridSpace Studio <Arrow />
+              </a>
             </div>
             <div className="hero-socials">
-              <a href={profile.github} className="text-link" data-magnetic>GitHub <Arrow /></a>
-              <a href={profile.linkedin} className="text-link" data-magnetic>LinkedIn <Arrow /></a>
+              <a href={profile.github} className="text-link" {...externalLinkProps} data-magnetic>GitHub <Arrow /></a>
+              <a href={profile.linkedin} className="text-link" {...externalLinkProps} data-magnetic>LinkedIn <Arrow /></a>
             </div>
           </div>
           <div className="home-hero-visual" data-depth>
@@ -58,6 +65,7 @@ export default function Home() {
       <section className="work-section" id="work">
         <div className="container section">
           <SectionHeading label="Portfolio" title="Selected work" action={{ href: "/projects/", label: "All projects" }} />
+          <StudioFeature heading="h3" />
           <ProjectCards items={featuredProjects} showcase />
         </div>
       </section>
